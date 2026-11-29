@@ -1,6 +1,6 @@
 # Thiết kế slice S9: dữ liệu demo, seed/reset, E2E (T-090…T-093)
 
-**Trạng thái (28/11/2026):** **OWNER ĐÃ DUYỆT SLICE S9 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Trước T-090 đã có `upsertDemoStaff` và `npm run demo:seed` phần tài khoản (làm sớm trong T-060 theo OP-04, đã merge, PR #51) và `demo-messages.json` bản tạm và schema của nó (§2; T-041, đã merge, PR #48). **T-090 xong ở local 28/11** (seed, reset, `demo:reset`; [§10](#10-ghi-chú-cài-đặt-t-090-28112026)). **T-092 xong ở local 28/11** ([§11](#11-ghi-chú-cài-đặt-t-092-t-093-28112026)). Cả ba đã merge vào `main` (PR #54, 28/11), chưa deploy. **T-093 xong 29/11** (owner xác nhận nội dung tin đã duyệt; đo verdict ở [§13](#13-ghi-chú-t-093-29112026)), nhánh `feat/s9-t093-dev-set`, chưa commit. Mọi việc của S9 đều là **P0**. T-090 phụ thuộc T-063 (S6), T-092 phụ thuộc T-063 và T-051 (S5). T-093 chỉ cần T-033 (`brands.json`). T-091 là việc của owner trên DB deploy.
+**Trạng thái (28/11/2026):** **OWNER ĐÃ DUYỆT SLICE S9 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Trước T-090 đã có `upsertDemoStaff` và `npm run demo:seed` phần tài khoản (làm sớm trong T-060 theo OP-04, đã merge, PR #51) và `demo-messages.json` bản tạm và schema của nó (§2; T-041, đã merge, PR #48). **T-090 xong ở local 28/11** (seed, reset, `demo:reset`; [§10](#10-ghi-chú-cài-đặt-t-090-28112026)). **T-092 xong ở local 28/11** ([§11](#11-ghi-chú-cài-đặt-t-092-t-093-28112026)). Cả ba đã merge vào `main` (PR #54, 28/11), chưa deploy. **T-093 xong 29/11** (owner xác nhận nội dung tin đã duyệt; đo verdict ở [§13](#13-ghi-chú-t-093-29112026)), PR #55, chưa merge. Mọi việc của S9 đều là **P0**. T-090 phụ thuộc T-063 (S6), T-092 phụ thuộc T-063 và T-051 (S5). T-093 chỉ cần T-033 (`brands.json`). T-091 là việc của owner trên DB deploy.
 
 **Căn cứ và thứ bậc.** File này là thiết kế slice (cấp 5). Nó chỉ bổ sung phần các file dưới còn để ngỏ:
 - [spec SO-10](../spec/ScamShield-v1.md): AC01…AC05, Q-07, spec §8 (kịch bản demo).
@@ -264,7 +264,7 @@ Con số 800 ms đo qua internet từ máy owner. Function ở `sin1` nối tớ
 
 ## 13. Ghi chú T-093 (29/11/2026)
 
-**Nhánh `feat/s9-t093-dev-set`, chưa commit.** Owner xác nhận 29/11: nội dung 5 tin đã được duyệt.
+**PR #55 (nhánh `feat/s9-t093-dev-set`), chưa merge.** Owner xác nhận 29/11: nội dung 5 tin đã được duyệt.
 
 - **Tin demo vào tập dev:** `dev-021…025` trong `eval/cases/dev.jsonl`. Nhãn tín hiệu là đề xuất của agent, chờ vai A duyệt.
 - **Khác §2, chờ owner xác nhận:** tập dev **chép** nội dung tin (§2 ghi "không chép ra chỗ khác"), vì định dạng câu eval cần `content`. Test `eval/test/case.test.ts` đỏ nếu bản chép lệch `demo-messages.json`.
