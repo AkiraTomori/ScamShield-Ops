@@ -1,3 +1,4 @@
+import { DEMO_MESSAGES } from "@scamshield/shared";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -53,16 +54,29 @@ describe("SO-09-AC01 / T-020: eval/cases/dev.jsonl", () => {
     readFileSync(resolve(import.meta.dirname, "../cases/dev.jsonl"), "utf8"),
   );
 
-  it("has 20 cases in the research A.3 mix (8 / 5 / 4 / 3)", () => {
+  // 20 from research A.3 (8 / 5 / 4 / 3) plus the 5 demo messages (eval-suite §2.1).
+  it("has 25 cases in the mix 12 / 6 / 4 / 3", () => {
     const count = (g: string) => cases.filter((c) => c.group === g).length;
-    expect(cases).toHaveLength(20);
+    expect(cases).toHaveLength(25);
     expect([
       count("clear_scam"),
       count("legit_lookalike"),
       count("ambiguous"),
       count("prompt_injection"),
-    ]).toEqual([8, 5, 4, 3]);
+    ]).toEqual([12, 6, 4, 3]);
   });
+
+  // demo-data §2: the page, the E2E and eval must measure the same text. The set holds a copy, so
+  // this keeps it from drifting.
+  it.each(DEMO_MESSAGES.map((m) => [m.id, m] as const))(
+    "holds the demo message %s once, word for word, with its expected verdict",
+    (id, message) => {
+      const rows = cases.filter((c) => c.content === message.content);
+      expect(rows).toHaveLength(1);
+      expect(rows[0]?.expectedVerdicts).toContain(message.expectedVerdict);
+      expect(rows[0]?.notes).toContain(`Tin demo ${id}`);
+    },
+  );
 
   it("uses only reserved example domains and no real-looking URLs", () => {
     const hosts = cases.flatMap((c) =>

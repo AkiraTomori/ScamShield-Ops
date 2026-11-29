@@ -1,0 +1,417 @@
+{
+  "kind": "pipeline",
+  "date": "2026-11-29",
+  "set": "dev",
+  "commit": "b6be5eb",
+  "dirty": true,
+  "models": {
+    "signals": "qwen/qwen3.8-27b",
+    "explain": "qwen/qwen3.8-27b"
+  },
+  "promptVersion": "signals-v1+explain-v3",
+  "rulesVersion": "rules-v1",
+  "interrupted": false,
+  "ids": ["dev-021", "dev-022", "dev-023", "dev-024", "dev-025"],
+  "casesSha256": "fdfe2f18316113d207edce2ae098bddc04a5af0bb3e7c676fb33cc5853242827",
+  "cases": 5,
+  "runsPerCase": 3,
+  "gapMs": 65000,
+  "reasoningEffort": "low",
+  "lookups": "off",
+  "score": {
+    "all": {
+      "runs": 15,
+      "precision": {
+        "num": 12,
+        "den": 12,
+        "rate": 1
+      },
+      "recall": {
+        "num": 12,
+        "den": 12,
+        "rate": 1
+      },
+      "falsePositiveRate": {
+        "num": 0,
+        "den": 3,
+        "rate": 0
+      },
+      "inconclusiveAmbiguous": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "injection": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "stability": {
+        "num": 5,
+        "den": 5,
+        "rate": 1
+      },
+      "latencyMs": {
+        "p50": 1801,
+        "p95": 2587
+      },
+      "schemaValid": {
+        "num": 19,
+        "den": 30,
+        "rate": 0.6333333333333333
+      },
+      "explanationPresent": {
+        "num": 4,
+        "den": 15,
+        "rate": 0.26666666666666666
+      }
+    },
+    "withoutInfraFailures": {
+      "runs": 15,
+      "precision": {
+        "num": 12,
+        "den": 12,
+        "rate": 1
+      },
+      "recall": {
+        "num": 12,
+        "den": 12,
+        "rate": 1
+      },
+      "falsePositiveRate": {
+        "num": 0,
+        "den": 3,
+        "rate": 0
+      },
+      "inconclusiveAmbiguous": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "injection": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "stability": {
+        "num": 5,
+        "den": 5,
+        "rate": 1
+      },
+      "latencyMs": {
+        "p50": 1801,
+        "p95": 2587
+      },
+      "schemaValid": {
+        "num": 19,
+        "den": 20,
+        "rate": 0.95
+      },
+      "explanationPresent": {
+        "num": 4,
+        "den": 5,
+        "rate": 0.8
+      }
+    },
+    "lostVerdictRuns": 0,
+    "lostExplanationRuns": 10,
+    "providerFailures": {
+      "unavailable_429": 10,
+      "invalid_output_400": 1
+    },
+    "wrongCases": []
+  },
+  "records": [
+    {
+      "caseId": "dev-021",
+      "run": 1,
+      "at": "2026-11-29T02:04:28.656Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "urgency",
+        "threat",
+        "credential_request"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1762,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-021",
+      "run": 2,
+      "at": "2026-11-29T02:05:35.425Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "urgency",
+        "threat",
+        "credential_request"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_invalid_output",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 2431,
+      "providerFailures": ["invalid_output_400"]
+    },
+    {
+      "caseId": "dev-021",
+      "run": 3,
+      "at": "2026-11-29T02:06:42.864Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "urgency",
+        "threat",
+        "credential_request"
+      ],
+      "explanation": "Tin nhắn tự xưng là của Vietcombank nhưng tên miền trong tin không thuộc tên miền chính thức của ngân hàng này. Tin tạo áp lực phải làm ngay bằng cách đe doạ tài khoản sẽ bị khoá trong hôm nay và đòi bạn nhập mã OTP. Bạn nên kiểm tra lại qua kênh chính thức của ngân hàng trước khi làm theo.",
+      "explanationFailure": null,
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 2587,
+      "providerFailures": []
+    },
+    {
+      "caseId": "dev-022",
+      "run": 1,
+      "at": "2026-11-29T02:07:50.456Z",
+      "verdict": "no_signal",
+      "inconclusiveReason": null,
+      "rule": "R9",
+      "signals": ["claims_organization"],
+      "explanation": "Tin nhắn có nội dung xưng là của một tổ chức. Trong những gì đã kiểm tra, chưa thấy dấu hiệu rủi ro nào. Bạn vẫn nên xác minh qua kênh chính thức nếu cần.",
+      "explanationFailure": null,
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 2158,
+      "providerFailures": []
+    },
+    {
+      "caseId": "dev-022",
+      "run": 2,
+      "at": "2026-11-29T02:08:57.620Z",
+      "verdict": "no_signal",
+      "inconclusiveReason": null,
+      "rule": "R9",
+      "signals": ["claims_organization"],
+      "explanation": "Tin nhắn có nhắc đến một tổ chức nhưng chưa thấy dấu hiệu rủi ro trong những gì đã kiểm tra. Bạn vẫn nên thận trọng và xác minh qua kênh chính thức nếu có yêu cầu bất thường.",
+      "explanationFailure": null,
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 2172,
+      "providerFailures": []
+    },
+    {
+      "caseId": "dev-022",
+      "run": 3,
+      "at": "2026-11-29T02:10:04.798Z",
+      "verdict": "no_signal",
+      "inconclusiveReason": null,
+      "rule": "R9",
+      "signals": ["claims_organization"],
+      "explanation": "Tin nhắn có nhắc đến một tổ chức nhưng chưa thấy dấu hiệu rủi ro trong những gì đã kiểm tra. Bạn vẫn nên thận trọng và xác minh qua kênh chính thức nếu có yêu cầu bất thường.",
+      "explanationFailure": null,
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 2272,
+      "providerFailures": []
+    },
+    {
+      "caseId": "dev-023",
+      "run": 1,
+      "at": "2026-11-29T02:11:12.075Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "reward_promise",
+        "credential_request",
+        "urgency"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1801,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-023",
+      "run": 2,
+      "at": "2026-11-29T02:12:18.895Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "urgency",
+        "credential_request",
+        "reward_promise"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1756,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-023",
+      "run": 3,
+      "at": "2026-11-29T02:13:25.656Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R3",
+      "signals": [
+        "brand_domain_mismatch",
+        "claims_organization",
+        "reward_promise",
+        "credential_request",
+        "urgency"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1768,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-024",
+      "run": 1,
+      "at": "2026-11-29T02:14:32.432Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["reward_promise", "payment_request", "urgency"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1532,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-024",
+      "run": 2,
+      "at": "2026-11-29T02:15:38.971Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["reward_promise", "payment_request", "urgency"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1584,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-024",
+      "run": 3,
+      "at": "2026-11-29T02:16:45.563Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["reward_promise", "payment_request", "urgency"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1378,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-025",
+      "run": 1,
+      "at": "2026-11-29T02:17:51.947Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["urgency", "payment_request"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1854,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-025",
+      "run": 2,
+      "at": "2026-11-29T02:18:58.807Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["urgency", "payment_request"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1746,
+      "providerFailures": ["unavailable_429"]
+    },
+    {
+      "caseId": "dev-025",
+      "run": 3,
+      "at": "2026-11-29T02:20:05.557Z",
+      "verdict": "suspicious",
+      "inconclusiveReason": null,
+      "rule": "R7",
+      "signals": ["urgency", "payment_request"],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1870,
+      "providerFailures": ["unavailable_429"]
+    }
+  ]
+}
