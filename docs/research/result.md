@@ -1,6 +1,6 @@
 # ScamShield Ops — Thử nghiệm và kết quả đánh giá
 
-**Trạng thái (27/11/2026):** BẢN NHÁP; **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
+**Trạng thái (27/11/2026):** BẢN NHÁP; **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), thêm lượt riêng 5 tin demo 29/11; held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
 
 Căn cứ: [spec](../spec/ScamShield-v1.md) Q-08, SO-03, SO-09; [contracts](../architecture/contracts.md) §7 (đầu ra LLM); [plan](../runbook/plan.md) §4 (hạn Q-08 là 22/11), §5 (chạy eval toàn bộ nhiều lần phải hỏi owner).
 
@@ -169,6 +169,13 @@ Kết quả ghi thành file trong `eval/results/<ngày>-<tập>-<commit>.json` v
 | Ngày | Tập | Commit | Model | `promptVersion` / `rulesVersion` | Precision | Recall | FPR | Đúng schema | `inconclusive` (không rõ) | Injection | p50 / p95 | Ổn định | Ghi chú |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | dev | 5bd4728 (cây làm việc có thay đổi) | qwen/qwen3.8-27b | signals-v1+explain-v3 / rules-v1 | 100% (24/24) | 100% (24/24) | 0% (0/15) | 72% (86/120) | 25% (3/12) | 100% (9/9) | 2,3 s / 3,3 s | 100% (20/20) | Xem ghi chú bên dưới |
+| 2026-11-29 | dev (5 tin demo) | b6be5eb (cây làm việc có thay đổi) | qwen/qwen3.8-27b | signals-v1+explain-v3 / rules-v1 | 100% (12/12) | 100% (12/12) | 0% (0/3) | 63% (19/30) | — (0/0) | — (0/0) | 1,8 s / 2,6 s | 100% (5/5) | **Chạy một phần** (`dev-021…025`); xem ghi chú |
+
+**Ghi chú lượt 29/11 (5 tin demo × 3 lần, `--ids`; owner đồng ý chạy, T-093).** File: `eval/results/2026-11-29-dev-ids-b6be5eb.json` và `…-summary.md`, `casesSha256` bắt đầu `fdfe2f183161` (tập dev giờ 25 câu, nên không so thẳng với lượt 27/11). **Không phải số của cả tập, không dùng cho slide.**
+
+- 15/15 lượt ra đúng verdict mong đợi (M1, M3 `high_risk`; M2 `no_signal`; `prize`, `urgent` `suspicious`).
+- Chỉ 4/15 lượt có giải thích: 10 lượt Groq trả 429 ở bước viết giải thích, 1 lượt JSON bị từ chối. M3, `prize`, `urgent` không lượt nào có giải thích. Không lượt nào mất verdict.
+- Tín hiệu bắt buộc đều có mặt, không có tín hiệu bị cấm; M2 có thêm `claims_organization` (không bị cấm). Nhãn tín hiệu của năm câu này là đề xuất, chờ vai A duyệt.
 
 **Ghi chú lượt 27/11 (tập dev, 20 câu × 3 lần; agent chạy theo yêu cầu owner).** File: `eval/results/2026-11-27-dev-5bd4728.json` và `…-summary.md`, `casesSha256` bắt đầu `5218bec850ef`.
 

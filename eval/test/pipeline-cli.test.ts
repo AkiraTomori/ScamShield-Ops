@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ArgError, parsePipelineArgs } from "../src/args";
+import { ArgError, parsePipelineArgs, selectCases } from "../src/args";
 import { parsePipelineEvalEnv } from "../src/env";
 import { formatB4Row, type RunMeta } from "../src/pipeline-report";
 import { scorePipeline } from "../src/pipeline-score";
@@ -25,6 +25,20 @@ describe("parsePipelineArgs", () => {
     ]) {
       expect(() => parsePipelineArgs(argv)).toThrow(ArgError);
     }
+  });
+
+  it("--ids runs part of the set, and stops on an id that is not in it (eval-suite §3)", () => {
+    expect(parsePipelineArgs(["--set", "dev", "--ids", "dev-002, dev-001"]).ids).toEqual([
+      "dev-002",
+      "dev-001",
+    ]);
+    expect(() => parsePipelineArgs(["--set", "dev", "--ids", ","])).toThrow(ArgError);
+
+    const set = [{ id: "dev-001" }, { id: "dev-002" }, { id: "dev-003" }];
+    expect(selectCases(set, undefined)).toEqual(set);
+    // The set's own order, whatever order they were asked in.
+    expect(selectCases(set, ["dev-003", "dev-001"])).toEqual([set[0], set[2]]);
+    expect(() => selectCases(set, ["dev-009"])).toThrow(/dev-009/);
   });
 
   it("has no flag that points it at another case file", () => {
@@ -106,5 +120,13 @@ describe("formatB4Row (research B.4)", () => {
       "4,0 s / 4,0 s",
     ]);
     expect(cells[13]).toContain("0/1 lượt mất verdict");
+  });
+
+  // A part of the set must not read as a run of the whole set in research B.4.
+  it("says which cases a partial run covered", () => {
+    expect(formatB4Row({ ...meta, ids: ["dev-021", "dev-022"] }, score)).toContain(
+      "chạy một phần: dev-021, dev-022",
+    );
+    expect(formatB4Row(meta, score)).not.toContain("chạy một phần");
   });
 });

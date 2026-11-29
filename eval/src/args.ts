@@ -121,6 +121,19 @@ export interface PipelineArgs {
   gapMs: number;
   /** Without it the runner only prints the estimate and calls nothing. */
   confirm: boolean;
+  /** Run only these cases; unset: the whole set. */
+  ids?: string[];
+}
+
+/** The cases to run, in the set's order. An id that is not in the set stops the run. */
+export function selectCases<C extends { id: string }>(
+  cases: readonly C[],
+  ids: readonly string[] | undefined,
+): C[] {
+  if (!ids) return [...cases];
+  const unknown = ids.filter((id) => !cases.some((c) => c.id === id));
+  if (unknown.length > 0) throw new ArgError(`--ids not in the set: ${unknown.join(", ")}`);
+  return cases.filter((c) => ids.includes(c.id));
 }
 
 /** `npm run eval` (eval-suite §3). Only the dev set for now. */
@@ -132,6 +145,7 @@ export function parsePipelineArgs(argv: readonly string[]): PipelineArgs {
       runs: { type: "string", default: "3" },
       "gap-ms": { type: "string", default: "2000" },
       yes: { type: "boolean", default: false },
+      ids: { type: "string" },
     },
     strict: true,
   });
@@ -147,5 +161,12 @@ export function parsePipelineArgs(argv: readonly string[]): PipelineArgs {
   if (!Number.isInteger(gapMs) || gapMs < 0) {
     throw new ArgError("--gap-ms must be a non-negative integer");
   }
-  return { runs, gapMs, confirm: values.yes };
+  const args: PipelineArgs = { runs, gapMs, confirm: values.yes };
+  if (values.ids === undefined) return args;
+  const ids = values.ids
+    .split(",")
+    .map((id) => id.trim())
+    .filter((id) => id !== "");
+  if (ids.length === 0) throw new ArgError("--ids needs at least one case id");
+  return { ...args, ids };
 }

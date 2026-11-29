@@ -98,6 +98,7 @@ npm run eval -- --set dev --gap-ms 65000        # chỉ in ước tính, không 
 npm run eval -- --set dev --gap-ms 65000 --yes  # chạy thật (tốn tiền, hơn 1 giờ): hỏi owner trước
 ```
 
+- Chạy một phần: thêm `--ids dev-021,dev-022`. File kết quả mang tên `…-dev-ids-…`.
 - Cần `GROQ_API_KEY`, `GROQ_MODEL_SIGNALS`, `GROQ_MODEL_EXPLAIN` trong `.env` hoặc môi trường (`GROQ_REASONING_EFFORT` mặc định `low`). Không cần DB: không lưu, không rate limit, không trần gọi, không tra cứu ngoài.
 - Không tự thử lại khi Groq trả 429, giống production; lượt đó vẫn được tính. `--gap-ms` giãn cách các lượt.
 - Bị ngắt thì chạy lại cùng lệnh: lượt đã xong đọc từ `eval/.cache/pipeline/`. Khoá cache gồm commit HEAD, không gồm thay đổi chưa commit: sửa pipeline mà chưa commit thì xoá cache trước khi chạy lại.
@@ -166,7 +167,7 @@ Rồi mở file bằng editor, thêm một dòng `DATABASE_URL=` với chuỗi *
 
 1. Add New → Project, nối repo GitHub. **Chưa nhập biến môi trường ở màn hình này** (tài liệu Vercel không nói biến nhập ở đây áp cho môi trường nào).
 2. **Root Directory: `apps/web`.** Giữ bật tuỳ chọn cho build đọc file ngoài Root Directory (mặc định bật).
-3. `apps/web/vercel.json` đặt sẵn lệnh cài `cd ../.. && npm ci` và region `sin1` (Singapore). Không có lệnh cài này thì build hỏng với `Can't resolve '@scamshield/core'` (đã thử trên bản sao ở local 28/11). File này chưa có trên `main` cho tới khi merge `feat/s9-demo-seed`; muốn deploy `main` trước thì đặt Install Command và Function Region tương đương trong dashboard.
+3. `apps/web/vercel.json` đặt sẵn lệnh cài `cd ../.. && npm ci` và region `sin1` (Singapore). Không có lệnh cài này thì build hỏng với `Can't resolve '@scamshield/core'` (đã thử trên bản sao ở local 28/11). File này đã có trên `main` (PR #54, 28/11).
 4. Deploy lần đầu. Chưa có biến nên `/api/health` trả 503, đúng như dự kiến.
 5. Settings → Build and Deployment → Node.js Version: chọn **24.x** cho khớp `.nvmrc` (Vercel mặc định 26.x và không đọc `engines` ở gốc repo khi Root Directory là `apps/web`).
 6. Settings → Environment Variables → **Import .env**, chọn `.env.vercel`, chỉ tick **Production** (D-03). Kiểm lại danh sách: không biến nào hiện Preview hay Development.

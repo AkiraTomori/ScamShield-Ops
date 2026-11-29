@@ -40,7 +40,7 @@ T-081,S8 Chỉ dấu xác minh,Trang /ops/chi-dau + gỡ có lý do,SO-08-AC03,T
 T-090,S9 Demo,"Seed 20–40 case is_seed (gồm 3 case chung vi-xac-minh.example), judge1…judge5, demo:reset",SO-10-AC02;SO-10-AC03;SO-10-AC04,T-063;T-082,28/11,M,agent,done,P0,,,C
 T-091,S9 Demo,Chạy seed + tạo tài khoản thử trên production,,T-090;T-012,29/11,S,owner,done,P0,,,C
 T-092,S9 Demo,Playwright: luồng 6 bước plan §1,SO-10-AC01,T-063;T-051,29/11,M,agent,done,P0,,,C
-T-093,S9 Demo,Soạn tin M1/M2/M3 (R-01) và 3–4 tin mẫu trên trang,SO-10-AC05,T-033,25/11,S,đội,in_progress,P0,,,B
+T-093,S9 Demo,Soạn tin M1/M2/M3 (R-01) và 3–4 tin mẫu trên trang,SO-10-AC05,T-033,25/11,S,đội,done,P0,,,B
 T-100,S10 Eval,"Hoàn thành 60–100 tình huống, chia dev/held-out, 5–10 injection",SO-09-AC01;SO-09-AC02,T-020,29/11,L,đội,todo,P0,,,A (chính) + B + C
 T-101,S10 Eval,"Runner eval đủ chỉ số research B.3, 3 lần/tình huống, xuất eval/results",SO-09-AC03,T-039,28/11,M,agent,in_progress,P0,,,A
 T-102,S10 Eval,"Đóng băng tính năng, chạy end-to-end trên production",,T-092;T-091,30/11,S,đội,todo,P0,,Không còn lỗi chặn luồng demo,C
