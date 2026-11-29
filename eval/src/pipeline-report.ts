@@ -9,6 +9,8 @@ export interface RunMeta {
   promptVersion: string;
   rulesVersion: string;
   interrupted: boolean;
+  /** Set when only part of the set was run (`--ids`). */
+  ids?: readonly string[];
 }
 
 const percent = (r: Ratio) =>
@@ -25,6 +27,7 @@ const modelLabel = ({ signals, explain }: RunMeta["models"]) =>
 export function formatB4Row(meta: RunMeta, score: PipelineScore): string {
   const m = score.all;
   const notes = [
+    ...(meta.ids ? [`chạy một phần: ${meta.ids.join(", ")}`] : []),
     `${score.lostVerdictRuns}/${m.runs} lượt mất verdict và ${score.lostExplanationRuns}/${m.runs} lượt mất giải thích vì 429, sự cố hoặc quá giờ`,
     "tra cứu ngoài tắt",
     ...(meta.interrupted ? ["lượt chạy dở dang"] : []),
@@ -64,10 +67,11 @@ const ROWS: [string, (m: PipelineMetrics) => string][] = [
 export function formatPipelineSummary(meta: RunMeta, score: PipelineScore): string {
   const failures = Object.entries(score.providerFailures);
   return [
-    `# Eval pipeline, tập ${meta.set}, ${meta.date}`,
+    `# Eval pipeline, tập ${meta.set}${meta.ids ? " (một phần)" : ""}, ${meta.date}`,
     "",
     `Commit ${commitLabel(meta)}; model ${modelLabel(meta.models)}; ${meta.promptVersion} / ${meta.rulesVersion}.`,
     "Độ trễ đo `analyzeMessage` trên máy chạy eval, không gồm mạng tới bản deploy và bước lưu DB. Bộ câu nhỏ, tự soạn.",
+    ...(meta.ids ? [`Chỉ chạy ${meta.ids.join(", ")}: số dưới đây không phải số của cả tập.`] : []),
     "",
     "| Chỉ số | Tính mọi lượt | Không tính lỗi hạ tầng |",
     "|---|---|---|",

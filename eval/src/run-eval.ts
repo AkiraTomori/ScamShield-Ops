@@ -9,7 +9,7 @@ import {
   PROMPT_VERSION,
   RULES_VERSION,
 } from "@scamshield/core";
-import { ArgError, parsePipelineArgs } from "./args";
+import { ArgError, parsePipelineArgs, selectCases } from "./args";
 import { sha256 } from "./cache";
 import { CaseFileError, parseCaseFile } from "./case";
 import { parsePipelineEvalEnv } from "./env";
@@ -30,13 +30,15 @@ async function main(): Promise<number> {
   const args = parsePipelineArgs(process.argv.slice(2));
   const casesText = readFileSync(resolve(root, "eval/cases/dev.jsonl"), "utf8");
   const casesSha = sha256(casesText);
-  const cases = parseCaseFile(casesText);
+  const cases = selectCases(parseCaseFile(casesText), args.ids);
 
   const estimate = estimateRun({ cases, models: 1, runs: args.runs });
   const commit = git(["rev-parse", "--short", "HEAD"]);
   // Local date, as the rest of the docs use it.
   const date = new Date().toLocaleDateString("en-CA");
-  const base = freeResultBase(resultsDir, { date, set: "dev", commit }, existsSync);
+  // A partial run gets its own file name, so it is never read as a run of the whole set.
+  const name = args.ids ? "dev-ids" : "dev";
+  const base = freeResultBase(resultsDir, { date, set: name, commit }, existsSync);
   console.log(
     [
       `Ước tính: ${estimate.cases} câu × ${estimate.runs} lần × 2 lời gọi = ${estimate.calls} lời gọi (chưa kể thử lại).`,
@@ -79,6 +81,8 @@ async function main(): Promise<number> {
       models,
       env.data.GROQ_REASONING_EFFORT,
       args.runs,
+      // Records of another selection must not be read back into this one.
+      ...(args.ids ? [cases.map((c) => c.id)] : []),
     ]),
   ).slice(0, 16);
   const cache = resolve(root, `eval/.cache/pipeline/dev-${key}.jsonl`);
@@ -109,6 +113,7 @@ async function main(): Promise<number> {
     promptVersion: PROMPT_VERSION,
     rulesVersion: RULES_VERSION,
     interrupted: records.length < total,
+    ...(args.ids ? { ids: cases.map((c) => c.id) } : {}),
   };
   const score = scorePipeline(records, cases);
   await writeFormatted(
