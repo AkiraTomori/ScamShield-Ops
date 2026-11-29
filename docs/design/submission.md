@@ -1,6 +1,6 @@
 # Thiết kế slice S11: nộp bài vòng loại (T-110…T-114)
 
-**Trạng thái (26/11/2026):** **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
+**Trạng thái (29/11/2026):** T-110, T-111, T-112 đang làm, chưa commit (§10); T-113, T-114 và script §6 chưa làm. **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
 
 **Căn cứ:**
 - [plan §1, §9](../runbook/plan.md): bốn thành phần phải nộp và checklist.
@@ -149,3 +149,36 @@ Tiền tố `NB-` (nộp bài, slice S11), chưa dùng ở tài liệu nào khá
 - **Slide không sửa được:** sai một số hay một chữ là giữ nguyên tới chung kết. Kiểm chéo (§4) là bắt buộc, không phải tuỳ chọn.
 - **Lộ secret qua zip hoặc ảnh chụp:** §6 kiểm zip. Ảnh chụp và video thì chỉ kiểm bằng mắt theo checklist demo.md §3.
 - **Chuỗi phụ thuộc dài:** S3 → eval → held-out → slide. Một ngày trễ ở S3 lan tới slide. Khung slide và README soạn trước, độc lập với số liệu (§2).
+
+## 10. Ghi chú triển khai (29/11/2026)
+
+**Yêu cầu owner 29/11:** làm T-110, T-111, T-112 ngay, "không cần held-out"; sửa trên `main`; file nguồn A4 và slide để ở `../ScamShield-submission` (ngoài repo). T-103 vẫn giữ nguyên trạng thái, không bị huỷ.
+
+**Số liệu:** agent hiểu yêu cầu trên là áp dụng NB-01(a): dùng số **tập dev** (lượt 27/11), ghi rõ là tập dev, câu giới hạn cùng trang. Số nằm ở [research B.5](../research/result.md#b5-số-liệu-dùng-cho-readme-và-slide). **Chờ owner xác nhận.** Số đo ở commit `5bd4728`, chưa đo lại trên bản sẽ nộp.
+
+**Công cụ trình bày (owner yêu cầu 29/11):** slide dựng bằng Artifact loại Slides, hướng dẫn một trang bằng Claude Docs; cả hai riêng tư trên claude.ai của owner (link không ghi vào repo). Deck dùng token của dự án (owner chọn). Đây là **bản chính**; bộ tạo ở `../ScamShield-submission` giữ làm dự phòng và dùng `capture.mjs` để chụp ảnh. Claude Docs **không chứa** mật khẩu hay mã bí mật: các ô để trống.
+
+- Đã kiểm 29/11: bản xuất PDF A4 của Claude Docs là 1 trang (ô mật khẩu còn trống).
+- **Chưa kiểm:** deck chưa được xem trước hay xuất PDF (số trang, tràn chữ, phông nhúng; một số chỉnh bố cục làm mà không dựng thử); A4 sau khi điền mật khẩu.
+- Kiểm chéo (NB-04) phải làm trên **bản PDF xuất từ deck**. Bước tự đối chiếu số với B.5 chỉ có ở `deck.mjs`; bản trên claude.ai không có gì tự canh số.
+- Ảnh chụp 29/11 trên bản deploy (mã trùng `main`, trước mốc đóng băng): M1, M2 ở trang 6. Đóng băng mà đổi mã thì chụp lại.
+- Trang 7 dùng ảnh `SC-0102` (owner yêu cầu 29/11, sau khi được báo về mã nội bộ). Ảnh còn `official_domain`, `warn`, `pass` và câu về "bộ phận quan hệ đối tác của Vietcombank", trái luật tên thương hiệu ở §4. **Phải quyết trước khi nộp** vì slide không sửa được sau đó.
+- Để chụp trang 7, 29/11 đã tạo hồ sơ thật `SC-0102` trên production (owner đồng ý). `demo:reset` không xoá hồ sơ này, và nó được tính vào "hồ sơ khác có cùng chỉ dấu". Tóm tắt của nó cũng lộ mã nội bộ.
+
+| Ticket | Đã có | Còn lại |
+|---|---|---|
+| T-110 | README đủ các mục ở §3 | Owner xác nhận danh sách công cụ AI khi phát triển; thay số nếu có held-out |
+| T-111 | `guide.mjs`: bản xem trước che mật khẩu, bản cuối (`--final`) đọc `.env` và không in giá trị | Owner đăng nhập thử `judge1…judge5` trên production, chạy `--final`, kiểm PDF. **`--final` chưa chạy** |
+| T-112 | `slides/deck.mjs`: 10 trang; thiếu ảnh thì ra bản nháp có chữ BẢN NHÁP. `slides/capture.mjs` chụp M1, M2 và một hồ sơ | Ảnh từ bản đóng băng; kiểm chéo (NB-04); ghi tên người kiểm |
+
+**Khác hoặc thêm so với thiết kế (chờ owner xác nhận):**
+- Trang 7 chụp một hồ sơ tạo từ **báo cáo thật**, không dùng hồ sơ mẫu: tóm tắt và tín hiệu AI của hồ sơ mẫu viết tay (`packages/core/src/demo/seed-data.ts`). `capture.mjs` từ chối hồ sơ mẫu và hồ sơ không có tóm tắt AI.
+- Trang 1 không ghi tên cuộc thi hay tên đội (luật tên thương hiệu ở §4).
+- A4 thêm mục "Lưu ý". **Không** hướng dẫn giám khảo xác nhận lừa đảo để thử vòng phản hồi: dòng đã xác minh sinh từ hồ sơ thật không bị `demo:reset` xoá và làm mọi lượt M1 sau đó ra cảnh báo (demo.md S2).
+- `capture.mjs` từ chối trang hồ sơ có mã nội bộ trong khối AI, và nghỉ 90 giây giữa hai lượt phân tích.
+- Hai số bối cảnh ở trang 2 (E1, E2) đã đối chiếu trang gốc ngày 29/11.
+
+**Đã chạy 29/11 ở local (bộ tạo dự phòng):** `node guide.mjs` (1 trang, phông Be Vietnam Pro nhúng, có thêm Menlo cho mã); `node slides/deck.mjs` (10 trang, không tràn); `capture.mjs` trên bản build local với DB E2E và Groq thật. **Chưa chạy:** `guide.mjs --final`.
+
+**Thấy khi thử (chưa sửa, ngoài phạm vi ba ticket; chờ owner quyết trước đóng băng 30/11):** tóm tắt AI của một hồ sơ thật (`case-summary-v1`) chứa mã nội bộ (`official_domain`, `warn`, `pass`, `brand vietcombank`) và đề xuất "xác nhận với bộ phận quan hệ đối tác của Vietcombank", ngầm ý có quan hệ đối tác với một thương hiệu thật.
+

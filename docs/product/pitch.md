@@ -53,7 +53,7 @@ Trưởng nhóm (phân công, SLA, duyệt nhiều cấp) nằm ngoài bản dem
 
 ## Số liệu đánh giá
 
-*Điền sau khi chạy bộ eval trên tập held-out (SO-09). Không dùng số ước lượng.*
+*Điền sau khi chạy bộ eval trên tập held-out (SO-09). Không dùng số ước lượng. Hiện chưa có số held-out; số tạm trên **tập dev** ở [research B.5](../research/result.md#b5-số-liệu-dùng-cho-readme-và-slide).*
 
 | Chỉ số | Kết quả |
 |---|---|

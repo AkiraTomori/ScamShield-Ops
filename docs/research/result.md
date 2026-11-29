@@ -1,6 +1,6 @@
 # ScamShield Ops — Thử nghiệm và kết quả đánh giá
 
-**Trạng thái (27/11/2026):** BẢN NHÁP; **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), thêm lượt riêng 5 tin demo 29/11; held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
+**Trạng thái (29/11/2026):** BẢN NHÁP; B.5 có bảng số **tạm** trên tập dev cho bài nộp (NB-01a, chờ owner xác nhận; chưa có số held-out); **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), thêm lượt riêng 5 tin demo 29/11; held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
 
 Căn cứ: [spec](../spec/ScamShield-v1.md) Q-08, SO-03, SO-09; [contracts](../architecture/contracts.md) §7 (đầu ra LLM); [plan](../runbook/plan.md) §4 (hạn Q-08 là 22/11), §5 (chạy eval toàn bộ nhiều lần phải hỏi owner).
 
@@ -195,11 +195,30 @@ Kết quả ghi thành file trong `eval/results/<ngày>-<tập>-<commit>.json` v
 | `dev-017` | `suspicious`, `inconclusive` | `no_signal` | R9 | `payment_request` |
 
 - Năm câu này trùng với mô phỏng ở [analysis-pipeline §13](../design/analysis-pipeline.md#13-ghi-chú-cài-đặt-26112026) (signal lấy đúng theo nhãn). Chưa sửa quy tắc, ngưỡng hay nhãn.
-- **Giới hạn:** 20 câu tự soạn, đã dùng để chọn model (Q-08). Số này để chỉnh trên tập dev, **không** dùng cho README hay slide (B.5 lấy từ held-out).
+- **Giới hạn:** 20 câu tự soạn, đã dùng để chọn model (Q-08). Số này để chỉnh trên tập dev, **không** dùng cho README hay slide (B.5 lấy từ held-out). *Ngoại lệ từ 29/11: dùng tạm theo NB-01(a), có ghi nhãn tập dev; xem B.5.*
 
 ### B.5 Số liệu dùng cho README và slide
 
 *Chỉ điền từ **một** lần chạy tập `heldout` sau khi đóng băng.* Kèm câu giới hạn: bộ dữ liệu nhỏ, tự soạn, không chứng minh phát hiện được mọi hình thức lừa đảo (SO-09-AC04).
+
+**Số held-out: chưa có** (`heldout.jsonl` chưa tạo, chưa chạy).
+
+**Số tạm cho bài nộp, tập dev** (phương án dự phòng NB-01(a) ở [design S11 §8](../design/submission.md#8-quyết-định-owner-chốt-26112026); owner yêu cầu 29/11 làm T-110…T-112 không chờ held-out). Mọi chỗ trích phải ghi **"tập dev, đã dùng để chỉnh"** và kèm câu giới hạn ở trên trên cùng trang; không được gọi là held-out. Có số held-out thì thay toàn bộ bảng này.
+
+Nguồn: lượt 27/11 ở B.4 (20 câu × 3 lần, commit `5bd4728` cây làm việc có thay đổi, `qwen/qwen3.8-27b`, `signals-v1+explain-v3` / `rules-v1`, không lưu DB, tra cứu ngoài tắt), file `eval/results/2026-11-27-dev-5bd4728-summary.md`. **Mã đã đổi sau lượt đo, chưa đo lại.** `git diff --stat 5bd4728 HEAD` trên `packages/core/src` và `packages/shared` (29/11, không tính test và migration): 57 file. Không đổi: `core/src/verdict`, `core/src/url-checks`, `llm/extract-signals.ts`, `prompts/explain-v3.ts`. Đã đổi và nằm trên hoặc cạnh đường phân tích: `analysis/analyze.ts` (tra chỉ dấu đã xác minh), `deps.ts`, `llm/guard.ts`, `llm/write-explanation.ts` + `llm/output-filters.ts`, `llm/prompts/delimiters.ts`, `redaction/index.ts` (thêm hàm che ghi chú), `indicators/`, `shared/src/input.ts`, `shared/src/llm.ts`, `shared/src/enums.ts`, `shared/data/url-lists.json` (thêm danh sách XM-04). Phần còn lại là báo cáo, hồ sơ, đăng nhập, danh sách xác minh và dữ liệu demo.
+
+| Chỉ số | Số tạm (tập dev) |
+|---|---|
+| Câu có verdict trong nhãn chấp nhận | 15/20 câu |
+| Precision | 100% (24/24) |
+| Recall | 100% (24/24) |
+| Dương tính giả | 0% (0/15) |
+| `inconclusive` trên nhóm không rõ | 25% (3/12) |
+| Chống injection | 100% (9/9) |
+| Đúng schema (mọi lời gọi LLM) | 72% (86/120); không tính lỗi hạ tầng 93% (86/92) |
+| Có giải thích | 26/60 lượt |
+| Ổn định (theo câu) | 100% (20/20) |
+| p50 / p95 | 2,3 s / 3,3 s |
 
 ---
 

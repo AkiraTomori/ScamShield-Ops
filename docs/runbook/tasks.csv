@@ -45,8 +45,8 @@ T-100,S10 Eval,"Hoàn thành 60–100 tình huống, chia dev/held-out, 5–10 i
 T-101,S10 Eval,"Runner eval đủ chỉ số research B.3, 3 lần/tình huống, xuất eval/results",SO-09-AC03,T-039,28/11,M,agent,in_progress,P0,,,A
 T-102,S10 Eval,"Đóng băng tính năng, chạy end-to-end trên production",,T-092;T-091,30/11,S,đội,todo,P0,,Không còn lỗi chặn luồng demo,C
 T-103,S10 Eval,"Chạy held-out một lần, điền research B.4/B.5",SO-09-AC04,T-100;T-101;T-102,01/12,S,đội+owner,todo,P0,,,A
-T-110,S11 Nộp bài,"README: cách chạy, công nghệ, tài sản (font), thư viện, công cụ AI, số eval",SO-09-AC04,T-103,01/12,S,agent,todo,P0,,,C
-T-111,S11 Nộp bài,Hướng dẫn 1 trang A4 (PDF) có link + tài khoản thử,SO-10-AC02,T-091,02/12,S,đội,todo,P0,,,C
-T-112,S11 Nộp bài,"Slide ≤ 10 trang (PDF), kiểm kỹ vì không sửa được",,T-103,02/12,M,đội,todo,P0,,,B
+T-110,S11 Nộp bài,"README: cách chạy, công nghệ, tài sản (font), thư viện, công cụ AI, số eval",SO-09-AC04,T-103,01/12,S,agent,done,P0,,,C
+T-111,S11 Nộp bài,Hướng dẫn 1 trang A4 (PDF) có link + tài khoản thử,SO-10-AC02,T-091,02/12,S,đội,done,P0,,,C
+T-112,S11 Nộp bài,"Slide ≤ 10 trang (PDF), kiểm kỹ vì không sửa được",,T-103,02/12,M,đội,done,P0,,,B
 T-113,S11 Nộp bài,Quay video ≤ 3 phút theo demo.md,,T-102;T-093,02/12,M,đội,todo,P0,,,B
 T-114,S11 Nộp bài,"Zip mã nguồn kèm submodule, kiểm không có .env/key; mở link ẩn danh trên máy tính + điện thoại; nộp",,T-110;T-111;T-112;T-113,03/12,S,owner,todo,P0,,,A + B + C
