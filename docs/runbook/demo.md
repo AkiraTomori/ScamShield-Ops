@@ -1,6 +1,6 @@
 # Kịch bản demo và ngày chấm
 
-**Trạng thái (28/11/2026):** BẢN NHÁP; thêm bước kiểm danh sách đã xác minh (S8) vào §3; M1, M2, M3 đã soạn và đo ở eval dev (T-093, chưa deploy). Dùng cho video ≤ 3 phút (nộp 03/12), cho giám khảo tự dùng thử (03/12–11/12) và cho phần trình bày chung kết (11/12). Kịch bản gốc ở [spec §8](../spec/ScamShield-v1.md#8-kịch-bản-demo--3-phút-dùng-cho-video); file này thêm lời thoại, dữ liệu cần chuẩn bị, checklist và cách xử lý sự cố.
+**Trạng thái (28/11/2026):** BẢN NHÁP; thêm bước kiểm danh sách đã xác minh (S8) vào §3; M1, M2, M3 đã soạn và đo ở eval dev (T-093, đã deploy 29/11). Dùng cho video ≤ 3 phút (nộp 03/12), cho giám khảo tự dùng thử (03/12–11/12) và cho phần trình bày chung kết (11/12). Kịch bản gốc ở [spec §8](../spec/ScamShield-v1.md#8-kịch-bản-demo--3-phút-dùng-cho-video); file này thêm lời thoại, dữ liệu cần chuẩn bị, checklist và cách xử lý sự cố.
 
 **Luật:** video quay **sản phẩm chạy thật trên URL công khai** (plan §9). Không dựng cảnh, không chèn kết quả giả. Tính năng nào bị cắt (plan §7) thì bỏ đoạn tương ứng, không quay bản dở.
 

@@ -1,6 +1,6 @@
 # Cài đặt và bring-up (local)
 
-**Trạng thái (28/11/2026):** bản nháp; thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), chưa deploy lần nào; đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, chưa deploy); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, chưa merge) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
+**Trạng thái (29/11/2026):** bản nháp; thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), đã deploy 29/11 (§6.5); đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, đã deploy 29/11); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, đã merge, PR #54) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
 
 ## 1. Chạy lần đầu
 
@@ -127,7 +127,7 @@ npm run eval -- --set dev --gap-ms 65000 --yes  # chạy thật (tốn tiền, h
 
 ## 6. Deploy (owner)
 
-Thứ tự cho lần đầu (lý do ở [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay)). Chưa chạy lần nào trên Vercel.
+Thứ tự cho lần đầu (lý do ở [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay)). Đã deploy lần đầu ngày 29/11, kết quả ở §6.5.
 
 ### 6.1 Supabase
 
@@ -185,3 +185,19 @@ Sau đó seed theo [Chạy seed trên production](#chạy-seed-trên-production-
 
 **Giữ link sống 03/12–11/12:** xem D-04 ở system-design §9 và lịch kiểm hằng ngày ở [demo.md §5](./demo.md#5-giai-đoạn-chấm-03121112).
 
+### 6.5 Kết quả kiểm bản deploy (29/11/2026)
+
+Bản kiểm: https://scam-shield-ops.vercel.app/, commit `d7285ee`, function ở `sin1`. Kiểm bằng `curl` từ máy dev.
+
+Lượt đầu `/api/health` trả 503 (`db: unavailable`); sau khi owner redeploy thì trả 200. Chưa ghi lại nguyên nhân của lượt 503.
+
+| Đã kiểm | Kết quả |
+|---|---|
+| `GET /api/health`, 3 lần | 200, `db: ok`, `Cache-Control: no-store`, `time` đổi giữa các lần |
+| `/`, `/tra-cuu`, `/ops/dang-nhap` | 200 |
+| `/ops` khi chưa đăng nhập | 307 sang `/ops/dang-nhap?next=%2Fops` |
+| `/xem-truoc` | 404 (mã trang vẫn còn trong repo) |
+| HTML trang `/` | Có ô nhập, 4 tin mẫu, disclaimer |
+| `POST /api/analyses` với M1, **1 lượt** | 200 sau 5,0 giây, `high_risk`, quy tắc R3, có giải thích. Lượt này ghi một bản phân tích vào DB production (`8e537b9a-9ac2-4e65-acee-8820370a85dc`) |
+
+**Chưa kiểm trên bản deploy:** gửi báo cáo, tra cứu, đăng nhập `/ops`, dữ liệu seed qua giao diện, hồ sơ liên quan, chỉ dấu đã xác minh, bốn tin demo còn lại, E2E, giao diện 360px và điện thoại thật, header `x-forwarded-for` / `x-forwarded-proto`, phiên bản Node, biến môi trường có chỉ đặt cho Production (D-03) hay không. Lỗi 500 ở request đầu sau lúc nhàn rỗi: lượt trên không gặp, một lượt chưa đủ để kết luận.

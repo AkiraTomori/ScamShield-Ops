@@ -58,7 +58,7 @@ flowchart LR
 | `docs` | Tài liệu sản phẩm và kỹ thuật, viết bằng tiếng Việt |
 | `tools/sdlc-kit` | Submodule quy trình SDLC cho coding agent ([my-sdlc-kit](https://github.com/AkiraTomori/my-sdlc-kit)) |
 
-**Trạng thái (27/11/2026):** đã có nền móng, schema dữ liệu, phần gọi LLM (PR #2–#4), pipeline phân tích (S3) và `POST /api/analyses` (PR #46). Chưa deploy, chưa có giao diện ScamShield, báo cáo hay FraudOps. Chi tiết: [`docs/README.md`](docs/README.md#trạng-thái); lộ trình: [`docs/runbook/plan.md`](docs/runbook/plan.md).
+**Trạng thái (29/11/2026):** pipeline phân tích, giao diện ScamShield, báo cáo, tra cứu và FraudOps đã merge vào `main` và đã deploy ở https://scam-shield-ops.vercel.app/. Trên bản deploy mới kiểm một phần ([setup §6.5](docs/runbook/setup-and-bringup.md#65-kết-quả-kiểm-bản-deploy-29112026)). Chi tiết: [`docs/README.md`](docs/README.md#trạng-thái); lộ trình: [`docs/runbook/plan.md`](docs/runbook/plan.md).
 
 ## Quy trình làm việc (sdlc-kit)
 
