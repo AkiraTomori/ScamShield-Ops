@@ -1,6 +1,6 @@
 # Thiết kế slice S11: nộp bài vòng loại (T-110…T-114)
 
-**Trạng thái (29/11/2026):** T-110, T-111, T-112 đang làm, chưa commit (§10); T-113, T-114 và script §6 chưa làm. **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
+**Trạng thái (30/11/2026):** 30/11 có số held-out, slide chưa cập nhật (§10). T-110, T-111, T-112 đang làm, chưa commit (§10); T-113, T-114 và script §6 chưa làm. **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
 
 **Căn cứ:**
 - [plan §1, §9](../runbook/plan.md): bốn thành phần phải nộp và checklist.
@@ -158,6 +158,7 @@ Tiền tố `NB-` (nộp bài, slice S11), chưa dùng ở tài liệu nào khá
 
 **Công cụ trình bày (owner yêu cầu 29/11):** slide dựng bằng Artifact loại Slides, hướng dẫn một trang bằng Claude Docs; cả hai riêng tư trên claude.ai của owner (link không ghi vào repo). Deck dùng token của dự án (owner chọn). Đây là **bản chính**; bộ tạo ở `../ScamShield-submission` giữ làm dự phòng và dùng `capture.mjs` để chụp ảnh. Claude Docs **không chứa** mật khẩu hay mã bí mật: các ô để trống.
 
+- **30/11: đã có số held-out** ([research B.5](../research/result.md#b5-số-liệu-dùng-cho-readme-và-slide)); NB-01(a) không còn cần. README đã đổi. **Slide, hướng dẫn một trang và bộ tạo dự phòng chưa cập nhật** (còn số tập dev); phải thay và ghi là held-out trước khi nộp.
 - Đã kiểm 29/11: bản xuất PDF A4 của Claude Docs là 1 trang (ô mật khẩu còn trống).
 - **Chưa kiểm:** deck chưa được xem trước hay xuất PDF (số trang, tràn chữ, phông nhúng; một số chỉnh bố cục làm mà không dựng thử); A4 sau khi điền mật khẩu.
 - Kiểm chéo (NB-04) phải làm trên **bản PDF xuất từ deck**. Bước tự đối chiếu số với B.5 chỉ có ở `deck.mjs`; bản trên claude.ai không có gì tự canh số.

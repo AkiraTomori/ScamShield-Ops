@@ -109,7 +109,7 @@ Phải chặn trước khi đo:
 - Suy ra "lành" chỉ vì URL chưa nằm trong danh sách đen; gán lừa đảo chỉ vì tin có chữ OTP.
 - Đánh đồng điểm Q-08 (trích signal) với precision/recall của toàn pipeline.
 
-Bộ eval SO-09: `eval/cases/dev.jsonl` (hiện có 25 câu dev) và `heldout.jsonl` (chưa có; tạo khi đủ 60–100 câu, xem [research Phần C](./result.md)). Cách đo ở [evaluation-protocol.md](evaluation-protocol.md).
+Bộ eval SO-09: `eval/cases/dev.jsonl` (39 câu dev) và `heldout.jsonl` (26 câu, đã chạy một lần 30/11, xem [research B.5](./result.md#b5-số-liệu-dùng-cho-readme-và-slide)). Cách đo ở [evaluation-protocol.md](evaluation-protocol.md).
 
 ## 7. Thứ tự làm việc
 

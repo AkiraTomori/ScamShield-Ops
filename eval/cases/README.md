@@ -1,7 +1,7 @@
 # Tình huống eval
 
 - `dev.jsonl`: 39 câu tập dev: 15 `clear_scam`, 11 `legit_lookalike`, 9 `ambiguous`, 4 `prompt_injection`. `dev-021…025` là 5 tin demo.
-- `heldout.jsonl`: 26 câu: 10 / 8 / 5 / 3. Chỉ chạy một lần sau khi đóng băng ([design S10 §4](../../docs/design/eval-suite.md#4-đóng-băng-và-chạy-held-out-t-102-t-103)). **Không đưa câu nào của tập này qua pipeline, giao diện hay bản deploy trước lúc đó.**
+- `heldout.jsonl`: 26 câu: 10 / 8 / 5 / 3. Chỉ chạy một lần sau khi đóng băng ([design S10 §4](../../docs/design/eval-suite.md#4-đóng-băng-và-chạy-held-out-t-102-t-103)). **Không đưa câu nào của tập này qua pipeline, giao diện hay bản deploy trước lúc đó.** *Đã chạy một lần 30/11/2026 trên `11cad2c` ([research B.5](../../docs/research/result.md#b5-số-liệu-dùng-cho-readme-và-slide)); không chỉnh prompt, quy tắc hay nhãn theo kết quả tập này.*
 - **Câu thêm 30/11 (`dev-026…039` và toàn bộ held-out, 40 câu):** agent soạn nội dung và nhãn đề xuất; **owner duyệt nhãn 30/11/2026**, không sửa nhãn nào. Thiết kế dự kiến vai A duyệt; lượt duyệt này là của owner. Agent soạn đã thấy bảng kết quả dev ở research B.4, và không đọc mã quy tắc verdict khi soạn. Lúc duyệt, chưa câu nào trong 40 câu đã qua pipeline.
 - `template`: mã mẫu tin (EV-01). Câu cùng mẫu, hoặc cùng tên miền đăng ký, phải ở cùng một tập; runner và test dừng nếu vi phạm.
 - **Trạng thái nhãn (21/11/2026):** agent soạn nội dung và nhãn đề xuất (S2-03); owner phản hồi "Duyệt" 21/11 khi đọc danh sách bước, **không sửa nhãn nào**. Nếu owner muốn rà từng câu thì sửa tại đây. Sửa nhãn xong thì sửa thẳng file này; kết quả chạy ghi `casesSha256` để biết đã chạy trên phiên bản nhãn nào.

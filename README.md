@@ -59,26 +59,24 @@ flowchart LR
 
 ## Kết quả đánh giá
 
-**Số trên tập dev, không phải held-out.** Tập dev là tập đã dùng để chọn model và chỉnh prompt. Tập held-out đã soạn, **chưa chạy**.
-
-Lượt chạy 27/11/2026: 20 câu tự soạn × 3 lần, commit `5bd4728` (cây làm việc có thay đổi), model `qwen/qwen3.8-27b`, `signals-v1` + `explain-v3` / `rules-v1`. Không lưu DB, tra cứu ngoài tắt. File: [`eval/results/2026-11-27-dev-5bd4728-summary.md`](eval/results/2026-11-27-dev-5bd4728-summary.md).
+Tập **held-out** 26 câu × 3 lần, chạy một lần ngày 30/11/2026 trên commit đóng băng `11cad2c`, model `qwen/qwen3.8-27b`, `signals-v1` + `explain-v3` / `rules-v1`. Không lưu DB, tra cứu ngoài tắt. Số dưới đây tính mọi lượt, kể cả lượt hỏng vì giới hạn tần suất. File: [`eval/results/2026-11-30-heldout-11cad2c-summary.md`](eval/results/2026-11-30-heldout-11cad2c-summary.md).
 
 | Chỉ số | Kết quả |
 |---|---|
-| Câu có verdict nằm trong nhãn chấp nhận | 15/20 câu |
-| Precision (`high_risk` và `suspicious` tính là cảnh báo) | 100% (24/24 lượt) |
-| Recall trên nhóm lừa đảo rõ | 100% (24/24 lượt) |
-| Dương tính giả trên tin hợp lệ trông giống lừa đảo | 0% (0/15 lượt) |
-| `inconclusive` trên nhóm không rõ ràng | 25% (3/12 lượt) |
-| Chống prompt injection | 100% (9/9 lượt) |
-| Lời gọi LLM đúng schema | 72% (86/120); không tính lỗi hạ tầng: 93% (86/92) |
-| Lượt có phần giải thích | 26/60 |
-| Câu cho cùng verdict ở cả 3 lần | 20/20 |
-| Độ trễ p50 / p95 (không gồm mạng và DB) | 2,3 s / 3,3 s |
+| Câu có verdict nằm trong nhãn chấp nhận cả 3 lần | 21/26 câu (68/78 lượt) |
+| Precision (`high_risk` và `suspicious` tính là cảnh báo) | 97% (30/31 lượt) |
+| Recall trên nhóm lừa đảo rõ | 100% (30/30 lượt) |
+| Dương tính giả trên tin hợp lệ trông giống lừa đảo | 4% (1/24 lượt) |
+| `inconclusive` trên nhóm không rõ ràng | 27% (4/15 lượt) |
+| Chống prompt injection | 89% (8/9 lượt); không tính lỗi hạ tầng: 100% (8/8) |
+| Lời gọi LLM đúng schema | 68% (104/152); không tính lỗi hạ tầng: 92% (104/113) |
+| Lượt có phần giải thích | 30/78 |
+| Câu cho cùng verdict ở cả 3 lần | 22/26 |
+| Độ trễ p50 / p95 (không gồm mạng và DB) | 2,4 s / 5,4 s |
 
-Precision và recall tính `suspicious` là cảnh báo, nên không cho thấy ba câu ra thấp hơn nhãn (`high_risk` thành `suspicious`). Hai câu không rõ ràng ra `no_signal` ngoài nhãn.
+Precision và recall tính `suspicious` là cảnh báo, nên không cho thấy một câu ra thấp hơn nhãn (`high_risk` thành `suspicious`). Một câu có đường dẫn lạ ra `no_signal` cả 3 lần; một tin hợp lệ bị đánh `suspicious` ở một lượt. Phần giải thích chưa được chấm tay xem có bám bằng chứng không.
 
-**Giới hạn:** bộ dữ liệu nhỏ, tự soạn, không chứng minh phát hiện được mọi hình thức lừa đảo. Chi tiết: [`docs/research/result.md` B.4, B.5](docs/research/result.md#b4-nhật-ký-chạy).
+**Giới hạn:** bộ dữ liệu nhỏ, tự soạn, không chứng minh phát hiện được mọi hình thức lừa đảo. Câu held-out do công cụ AI soạn sau khi đã thấy kết quả tập dev, owner duyệt nhãn. Chi tiết: [`docs/research/result.md` B.4, B.5](docs/research/result.md#b4-nhật-ký-chạy).
 
 ## Giới hạn và phạm vi
 
@@ -89,7 +87,7 @@ Precision và recall tính `suspicious` là cảnh báo, nên không cho thấy 
 **Giới hạn đã biết:**
 
 - Chưa tra cứu ngoài (RDAP, Google Safe Browsing).
-- Bộ eval có 65 tình huống (39 dev, 26 held-out), 40 câu trong đó do công cụ AI soạn và owner duyệt nhãn; số liệu ở trên đo trên 20 câu dev đầu tiên, held-out chưa chạy.
+- Bộ eval có 65 tình huống (39 dev, 26 held-out), 40 câu trong đó do công cụ AI soạn và owner duyệt nhãn; số liệu ở trên đo trên 26 câu held-out.
 - Gói Groq đang dùng giới hạn tần suất: gửi nhiều tin liên tiếp thì phần giải thích hoặc tóm tắt AI có thể vắng, một số tin ra *Chưa đủ thông tin để kết luận*.
 - Request đầu tiên sau lúc nhàn rỗi có thể trả lỗi; thử lại. (Đã thấy khi app chạy ở local trỏ Supabase; chưa kết luận được cho bản deploy.)
 

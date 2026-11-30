@@ -1,6 +1,6 @@
 # Cài đặt và bring-up (local)
 
-**Trạng thái (30/11/2026):** bản nháp; §3c thêm held-out (T-101 xong ở local 30/11, nhánh `feat/s10-eval`, chưa push); thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), đã deploy 29/11 (§6.5); đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, đã deploy 29/11); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, đã merge, PR #54) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
+**Trạng thái (30/11/2026):** bản nháp; §3c thêm held-out (T-101 xong ở local 30/11, nhánh `feat/s10-eval`, PR mở 30/11, chưa merge); thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), đã deploy 29/11 (§6.5); đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, đã deploy 29/11); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, đã merge, PR #54) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
 
 ## 1. Chạy lần đầu
 
@@ -104,7 +104,7 @@ npm run eval -- --set dev --gap-ms 65000 --yes  # chạy thật (tốn tiền, h
 - Bị ngắt thì chạy lại cùng lệnh: lượt đã xong đọc từ `eval/.cache/pipeline/`. Khoá cache gồm commit HEAD, không gồm thay đổi chưa commit: sửa pipeline mà chưa commit thì xoá cache trước khi chạy lại.
 - Kết quả: `eval/results/<ngày>-dev-<commit>.json`, `…-summary.md` (có sẵn một dòng cho [research B.4](../research/result.md)) và `…-grading.md` (chấm tay 15 giải thích). File cùng ngày và commit đã có thì lượt mới ghi thành `…-2`, `…-3`; lệnh chạy thử (không `--yes`) in tên sẽ dùng.
 
-Tập held-out (T-103), **chỉ chạy một lần**, sau khi vai A duyệt nhãn và đã đóng băng (T-102):
+Tập held-out (T-103; **đã chạy 30/11**), **chỉ chạy một lần**, sau khi vai A duyệt nhãn và đã đóng băng (T-102):
 
 1. Commit mọi thứ, gồm `eval/cases/heldout.jsonl`. Commit đó là commit đóng băng.
 2. Ghi SHA đầy đủ (`git rev-parse HEAD`) vào dòng `**Commit đóng băng:**` ở [research B.4](../research/result.md#b4-nhật-ký-chạy). Không commit thêm trước khi chạy.
