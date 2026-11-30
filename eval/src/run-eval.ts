@@ -1,5 +1,5 @@
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { format, resolveConfig } from "prettier";
 import {
@@ -9,35 +9,39 @@ import {
   PROMPT_VERSION,
   RULES_VERSION,
 } from "@scamshield/core";
-import { ArgError, parsePipelineArgs, selectCases } from "./args";
+import { ArgError, parsePipelineArgs, selectCases, type PipelineArgs } from "./args";
 import { sha256 } from "./cache";
-import { CaseFileError, parseCaseFile } from "./case";
+import { CaseFileError } from "./case";
+import { loadCaseSet } from "./case-sets";
 import { parsePipelineEvalEnv } from "./env";
 import { estimateRun } from "./estimate";
+import { formatGradingSheet } from "./grading";
+import { blockingChanges, checkHeldout, previousHeldoutRuns, readFreezeSha } from "./heldout-guard";
 import type { PipelineRunRecord } from "./pipeline-record";
 import { formatPipelineSummary, type RunMeta } from "./pipeline-report";
 import { createEvalPipelineDeps, runKey, runPipeline } from "./pipeline-runner";
 import { scorePipeline } from "./pipeline-score";
 import { freeResultBase, writeNewFile } from "./result-path";
 
-// `npm run eval -- --set dev` (eval-suite §3). Held-out, the cross-set checks and the hand grading
-// sheet belong to T-101/T-103 and are not built here.
+// `npm run eval -- --set dev|heldout` (eval-suite §3, §4.2).
 
 const root = resolve(import.meta.dirname, "../..");
 const resultsDir = resolve(root, "eval/results");
 
 async function main(): Promise<number> {
   const args = parsePipelineArgs(process.argv.slice(2));
-  const casesText = readFileSync(resolve(root, "eval/cases/dev.jsonl"), "utf8");
-  const casesSha = sha256(casesText);
-  const cases = selectCases(parseCaseFile(casesText), args.ids);
+  const loaded = loadCaseSet(args.set);
+  const casesSha = loaded.sha256;
+  const cases = selectCases(loaded.cases, args.ids);
+  // Before anything else, so a refused held-out run never gets as far as picking a file name.
+  const previousRuns = args.set === "heldout" ? guardHeldout(args, casesSha) : [];
 
   const estimate = estimateRun({ cases, models: 1, runs: args.runs });
   const commit = git(["rev-parse", "--short", "HEAD"]);
   // Local date, as the rest of the docs use it.
   const date = new Date().toLocaleDateString("en-CA");
   // A partial run gets its own file name, so it is never read as a run of the whole set.
-  const name = args.ids ? "dev-ids" : "dev";
+  const name = args.ids ? `${args.set}-ids` : args.set;
   const base = freeResultBase(resultsDir, { date, set: name, commit }, existsSync);
   console.log(
     [
@@ -71,7 +75,8 @@ async function main(): Promise<number> {
     reasoningEffort: env.data.GROQ_REASONING_EFFORT,
   });
 
-  const dirty = git(["status", "--porcelain"]) !== "";
+  // A held-out run got here only with nothing but the run log and results changed.
+  const dirty = args.set === "dev" && git(["status", "--porcelain"]) !== "";
   const key = sha256(
     JSON.stringify([
       casesSha,
@@ -83,9 +88,11 @@ async function main(): Promise<number> {
       args.runs,
       // Records of another selection must not be read back into this one.
       ...(args.ids ? [cases.map((c) => c.id)] : []),
+      // A second held-out run must call the model again, not replay the first one.
+      ...(previousRuns.length > 0 ? [previousRuns.length] : []),
     ]),
   ).slice(0, 16);
-  const cache = resolve(root, `eval/.cache/pipeline/dev-${key}.jsonl`);
+  const cache = resolve(root, `eval/.cache/pipeline/${args.set}-${key}.jsonl`);
   const records = readRecords(cache);
   const done = new Set(records.map((r) => runKey(r.caseId, r.run)));
   const total = cases.length * args.runs;
@@ -106,7 +113,9 @@ async function main(): Promise<number> {
 
   const meta: RunMeta = {
     date,
-    set: "dev",
+    set: args.set,
+    ...(args.frozen ? { frozen: args.frozen } : {}),
+    ...(args.rerunReason ? { rerunReason: args.rerunReason } : {}),
     commit,
     dirty,
     models,
@@ -138,7 +147,9 @@ async function main(): Promise<number> {
   );
   const summary = formatPipelineSummary(meta, score);
   await writeFormatted(`${base}-summary.md`, "markdown", summary);
-  console.log(`\n${summary}\nKết quả: ${base}.json`);
+  const title = `tập ${args.set}, ${date}, commit ${commit}`;
+  await writeFormatted(`${base}-grading.md`, "markdown", formatGradingSheet(title, records, cases));
+  console.log(`\n${summary}\nKết quả: ${base}.json (bảng chấm: ${base}-grading.md)`);
   return 0;
 }
 
@@ -155,6 +166,29 @@ async function writeFormatted(path: string, parser: "json" | "markdown", text: s
   mkdirSync(resultsDir, { recursive: true });
   const config = (await resolveConfig(path)) ?? {};
   writeNewFile(path, await format(text, { ...config, parser }));
+}
+
+/** Collects the facts of eval-suite §4.2 and throws unless the run is allowed. */
+function guardHeldout(args: PipelineArgs, casesSha: string): string[] {
+  // Unlike `git`, a failure here must stop the run, and the leading column of status must survive.
+  const read = (argv: string[]) => execFileSync("git", argv, { cwd: root, encoding: "utf8" });
+  const results = existsSync(resultsDir)
+    ? readdirSync(resultsDir)
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => ({ name, text: readFileSync(resolve(resultsDir, name), "utf8") }))
+    : [];
+  const previousRuns = previousHeldoutRuns(results, casesSha);
+  checkHeldout({
+    frozen: args.frozen,
+    head: read(["rev-parse", "HEAD"]).trim(),
+    recorded: readFreezeSha(readFileSync(resolve(root, "docs/research/result.md"), "utf8")),
+    blocking: blockingChanges(
+      read(["status", "--porcelain", "--no-renames", "--untracked-files=all"]),
+    ),
+    previousRuns,
+    rerunReason: args.rerunReason,
+  });
+  return previousRuns;
 }
 
 function git(args: string[]): string {

@@ -2,7 +2,10 @@ import type { PipelineMetrics, PipelineScore, Ratio } from "./pipeline-score";
 
 export interface RunMeta {
   date: string;
-  set: "dev";
+  set: "dev" | "heldout";
+  /** Held-out only. */
+  frozen?: string;
+  rerunReason?: string;
   commit: string;
   dirty: boolean;
   models: { signals: string; explain: string };
@@ -30,6 +33,8 @@ export function formatB4Row(meta: RunMeta, score: PipelineScore): string {
     ...(meta.ids ? [`chạy một phần: ${meta.ids.join(", ")}`] : []),
     `${score.lostVerdictRuns}/${m.runs} lượt mất verdict và ${score.lostExplanationRuns}/${m.runs} lượt mất giải thích vì 429, sự cố hoặc quá giờ`,
     "tra cứu ngoài tắt",
+    // A pipe would split the table cell.
+    ...(meta.rerunReason ? [`chạy lại: ${meta.rerunReason.replace(/\|/g, "/")}`] : []),
     ...(meta.interrupted ? ["lượt chạy dở dang"] : []),
   ];
   const cells = [
@@ -71,6 +76,12 @@ export function formatPipelineSummary(meta: RunMeta, score: PipelineScore): stri
     "",
     `Commit ${commitLabel(meta)}; model ${modelLabel(meta.models)}; ${meta.promptVersion} / ${meta.rulesVersion}.`,
     "Độ trễ đo `analyzeMessage` trên máy chạy eval, không gồm mạng tới bản deploy và bước lưu DB. Bộ câu nhỏ, tự soạn.",
+    ...(meta.set === "heldout"
+      ? [
+          `Commit đóng băng ${meta.frozen}. Giới hạn: bộ dữ liệu nhỏ, tự soạn, không chứng minh phát hiện được mọi hình thức lừa đảo.`,
+        ]
+      : []),
+    ...(meta.rerunReason ? [`Chạy lại lần nữa, lý do: ${meta.rerunReason}`] : []),
     ...(meta.ids ? [`Chỉ chạy ${meta.ids.join(", ")}: số dưới đây không phải số của cả tập.`] : []),
     "",
     "| Chỉ số | Tính mọi lượt | Không tính lỗi hạ tầng |",

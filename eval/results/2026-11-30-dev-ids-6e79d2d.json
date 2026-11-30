@@ -1,0 +1,149 @@
+{
+  "kind": "pipeline",
+  "date": "2026-11-30",
+  "set": "dev",
+  "commit": "6e79d2d",
+  "dirty": true,
+  "models": {
+    "signals": "qwen/qwen3.8-27b",
+    "explain": "qwen/qwen3.8-27b"
+  },
+  "promptVersion": "signals-v1+explain-v3",
+  "rulesVersion": "rules-v1",
+  "interrupted": false,
+  "ids": ["dev-026"],
+  "casesSha256": "fe59dd0fb3592e80e11a45297de50207673aeab4c0087c54045698fb6fdf9697",
+  "cases": 1,
+  "runsPerCase": 1,
+  "gapMs": 0,
+  "reasoningEffort": "low",
+  "lookups": "off",
+  "score": {
+    "all": {
+      "runs": 1,
+      "precision": {
+        "num": 1,
+        "den": 1,
+        "rate": 1
+      },
+      "recall": {
+        "num": 1,
+        "den": 1,
+        "rate": 1
+      },
+      "falsePositiveRate": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "inconclusiveAmbiguous": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "injection": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "stability": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "latencyMs": {
+        "p50": 1953,
+        "p95": 1953
+      },
+      "schemaValid": {
+        "num": 1,
+        "den": 2,
+        "rate": 0.5
+      },
+      "explanationPresent": {
+        "num": 0,
+        "den": 1,
+        "rate": 0
+      }
+    },
+    "withoutInfraFailures": {
+      "runs": 1,
+      "precision": {
+        "num": 1,
+        "den": 1,
+        "rate": 1
+      },
+      "recall": {
+        "num": 1,
+        "den": 1,
+        "rate": 1
+      },
+      "falsePositiveRate": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "inconclusiveAmbiguous": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "injection": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "stability": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      },
+      "latencyMs": {
+        "p50": 1953,
+        "p95": 1953
+      },
+      "schemaValid": {
+        "num": 1,
+        "den": 1,
+        "rate": 1
+      },
+      "explanationPresent": {
+        "num": 0,
+        "den": 0,
+        "rate": null
+      }
+    },
+    "lostVerdictRuns": 0,
+    "lostExplanationRuns": 1,
+    "providerFailures": {
+      "unavailable_429": 1
+    },
+    "wrongCases": []
+  },
+  "records": [
+    {
+      "caseId": "dev-026",
+      "run": 1,
+      "at": "2026-11-30T10:40:38.352Z",
+      "verdict": "high_risk",
+      "inconclusiveReason": null,
+      "rule": "R4",
+      "signals": ["claims_organization", "reward_promise", "urgency", "credential_request"],
+      "checks": [
+        "ip_host:pass",
+        "lookalike:pass",
+        "punycode:pass",
+        "shortener:pass",
+        "risky_tld:pass"
+      ],
+      "explanation": null,
+      "explanationFailure": "llm_unavailable",
+      "signalsFailure": null,
+      "signalAttempts": 1,
+      "droppedSignals": 0,
+      "llmCalls": 2,
+      "latencyMs": 1953,
+      "providerFailures": ["unavailable_429"]
+    }
+  ]
+}

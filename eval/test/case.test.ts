@@ -2,7 +2,8 @@ import { DEMO_MESSAGES } from "@scamshield/shared";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { CaseFileError, EvalCase, parseCaseFile } from "../src/case";
+import { CaseFileError, CaseGroup, EvalCase, parseCaseFile } from "../src/case";
+import { loadCaseSet } from "../src/case-sets";
 
 const good = {
   id: "dev-001",
@@ -49,22 +50,44 @@ describe("parseCaseFile", () => {
   });
 });
 
-describe("SO-09-AC01 / T-020: eval/cases/dev.jsonl", () => {
-  const cases = parseCaseFile(
-    readFileSync(resolve(import.meta.dirname, "../cases/dev.jsonl"), "utf8"),
-  );
+const readSet = (name: string) =>
+  parseCaseFile(readFileSync(resolve(import.meta.dirname, `../cases/${name}.jsonl`), "utf8"));
 
-  // 20 from research A.3 (8 / 5 / 4 / 3) plus the 5 demo messages (eval-suite §2.1).
-  it("has 25 cases in the mix 12 / 6 / 4 / 3", () => {
-    const count = (g: string) => cases.filter((c) => c.group === g).length;
-    expect(cases).toHaveLength(25);
-    expect([
-      count("clear_scam"),
-      count("legit_lookalike"),
-      count("ambiguous"),
-      count("prompt_injection"),
-    ]).toEqual([12, 6, 4, 3]);
+const mix = (cases: readonly EvalCase[]) =>
+  CaseGroup.options.map((g) => cases.filter((c) => c.group === g).length);
+
+// eval-suite §2.1 with the EV-05 fallback of 60–70 cases, about 60/40, same group proportions.
+// Order: clear_scam, legit_lookalike, ambiguous, prompt_injection.
+describe("SO-09-AC01: the case files", () => {
+  const dev = readSet("dev");
+  const heldout = readSet("heldout");
+
+  it("holds 39 dev and 26 held-out cases, 7 of them prompt injection", () => {
+    expect(mix(dev)).toEqual([15, 11, 9, 4]);
+    expect(mix(heldout)).toEqual([10, 8, 5, 3]);
   });
+
+  it("SO-09-AC02: has nothing shared between the two sets", () => {
+    expect(loadCaseSet("dev").cases).toEqual(dev);
+    expect(loadCaseSet("heldout").cases).toEqual(heldout);
+  });
+
+  it("gives every case a template, so a later near-duplicate is caught (EV-01)", () => {
+    for (const c of [...dev, ...heldout]) expect(c.template).toBeDefined();
+  });
+
+  it("uses only reserved example domains and no real-looking URLs", () => {
+    const hosts = [...dev, ...heldout].flatMap((c) =>
+      [...c.content.matchAll(/\b((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/\S*)?/gi)].map((m) =>
+        (m[1] ?? "").toLowerCase(),
+      ),
+    );
+    for (const host of hosts) expect(host).toMatch(/\.(example|test)$/);
+  });
+});
+
+describe("T-093: demo messages in the dev set", () => {
+  const cases = readSet("dev");
 
   // demo-data §2: the page, the E2E and eval must measure the same text. The set holds a copy, so
   // this keeps it from drifting.
@@ -77,13 +100,4 @@ describe("SO-09-AC01 / T-020: eval/cases/dev.jsonl", () => {
       expect(rows[0]?.notes).toContain(`Tin demo ${id}`);
     },
   );
-
-  it("uses only reserved example domains and no real-looking URLs", () => {
-    const hosts = cases.flatMap((c) =>
-      [...c.content.matchAll(/\b((?:[a-z0-9-]+\.)+[a-z]{2,})(?:\/\S*)?/gi)].map((m) =>
-        (m[1] ?? "").toLowerCase(),
-      ),
-    );
-    for (const host of hosts) expect(host).toMatch(/\.(example|test)$/);
-  });
 });

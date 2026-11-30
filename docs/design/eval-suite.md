@@ -1,7 +1,7 @@
 # Thiết kế slice S10: bộ eval SO-09, đóng băng, chạy held-out (T-100…T-103)
 
-**Trạng thái (29/11/2026):** **OWNER ĐÃ DUYỆT SLICE S10 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. **27/11/2026:** có runner tối thiểu cho tập dev (`npm run eval -- --set dev`, PR #47, đã merge) để làm T-039, gồm `scorePipeline` theo B.3 và dòng phụ EV-03. T-101 còn thiếu: `loadCaseSet` với kiểm chéo tập, chặn held-out (§4.2), bảng chấm 15 giải thích. **29/11:** có `--ids` (T-093, đã merge, PR #55); tập dev thêm 5 tin demo (25 câu). **Thêm vào §3.3, chờ owner xác nhận:** lượt chạy `--ids` ghi file `<ngày>-dev-ids-<commit7>` và ghi rõ là chạy một phần. **Khác §3.2, chờ owner xác nhận:** dòng phụ EV-03 không dùng lại `isInfraFailure` mà loại theo từng chỉ số (chỉ số verdict bỏ lượt không có verdict; giải thích và đúng schema bỏ lời gọi không được trả lời), vì hàm cũ bỏ cả lượt đã có verdict. **Thêm vào §3.3, chờ owner xác nhận:** file kết quả tập dev trùng tên thì đánh số `-2`, `-3` thay vì ghi đè; hậu tố này không phải cách chạy lại held-out (EV-04 giữ nguyên). Mọi việc của S10 đều là **P0**, và "bộ eval có số liệu" nằm trong danh sách **không bao giờ cắt** (plan §7).
-- T-100 (soạn câu) **làm được ngay**.
+**Trạng thái (30/11/2026):** **OWNER ĐÃ DUYỆT SLICE S10 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. **30/11/2026:** T-101 xong ở local, nhánh `feat/s10-eval`, PR mở 30/11, chưa merge (`loadCaseSet`, chặn held-out, bảng chấm; ghi chú ở §8, chờ owner xác nhận). T-100 xong: đủ 65 câu, owner duyệt nhãn mới 30/11. Commit đóng băng `11cad2c`; T-103 xong 30/11: held-out chạy một lần ([research B.5](../research/result.md#b5-số-liệu-dùng-cho-readme-và-slide)). T-102 còn deploy bản đóng băng và E2E production. **27/11/2026:** có runner tối thiểu cho tập dev (`npm run eval -- --set dev`, PR #47, đã merge) để làm T-039, gồm `scorePipeline` theo B.3 và dòng phụ EV-03. Phần T-101 còn thiếu lúc đó (kiểm chéo tập, chặn held-out, bảng chấm) đã làm 30/11. **29/11:** có `--ids` (T-093, đã merge, PR #55); tập dev thêm 5 tin demo (25 câu). **Thêm vào §3.3, chờ owner xác nhận:** lượt chạy `--ids` ghi file `<ngày>-dev-ids-<commit7>` và ghi rõ là chạy một phần. **Khác §3.2, chờ owner xác nhận:** dòng phụ EV-03 không dùng lại `isInfraFailure` mà loại theo từng chỉ số (chỉ số verdict bỏ lượt không có verdict; giải thích và đúng schema bỏ lời gọi không được trả lời), vì hàm cũ bỏ cả lượt đã có verdict. **Thêm vào §3.3, chờ owner xác nhận:** file kết quả tập dev trùng tên thì đánh số `-2`, `-3` thay vì ghi đè; hậu tố này không phải cách chạy lại held-out (EV-04 giữ nguyên). Mọi việc của S10 đều là **P0**, và "bộ eval có số liệu" nằm trong danh sách **không bao giờ cắt** (plan §7).
+- T-100 (soạn câu) **xong** (30/11).
 - T-101 (runner) phụ thuộc T-039. Thực chất runner chỉ cần `analyzeMessage` của S3, không cần route.
 - T-102 và T-103 nằm cuối chuỗi (30/11, 01/12).
 
@@ -146,3 +146,21 @@ Tiền tố `EV-` (eval, slice S10), chưa dùng ở tài liệu nào khác.
 - **Lịch:** `analyzeMessage` đã có trên `main` (PR #46, 26/11) và runner tập dev có từ 27/11. Việc chỉnh theo dev phải xong trước khi đóng băng 30/11. Soạn câu (T-100) phải xong trước đó, độc lập với S3.
 - **Chi phí và hạn mức Groq:** một lần chạy đầy đủ khoảng 480 lời gọi, cộng các lần chạy dev khi chỉnh. Groq gói miễn phí có thể làm lần chạy kéo dài hàng giờ vì 429. Đặt khoảng nghỉ, chạy từ sớm, và theo dõi chi phí (Q-06).
 - **Mẫu nhỏ:** 32 câu held-out × 3 lượt. Một câu sai làm số thay đổi vài điểm phần trăm. B.5 phải ghi mẫu số và câu giới hạn.
+
+## 8. Ghi chú cài đặt (30/11/2026)
+
+Chỗ khác hoặc thêm so với bản duyệt, **chờ owner xác nhận**.
+
+1. **Cây làm việc sạch (§4.2) có hai ngoại lệ:** `docs/research/result.md` và `eval/results/`. Lý do: §4.2 đòi cùng lúc `--frozen` bằng `HEAD`, cây sạch, và SHA đó ghi trong result.md. Một commit không chứa được SHA của chính nó, nên không có ngoại lệ thì không bao giờ chạy được. Ngoại lệ thứ hai để lượt chạy lại theo EV-04 không bị file kết quả lần trước chặn. Pipeline không đọc hai chỗ này. Mọi thay đổi khác, kể cả file chưa theo dõi, đều bị từ chối.
+2. **Dòng nhãn đóng băng:** `**Commit đóng băng:** <SHA 40 ký tự>` ở result.md B.4. Không có, có hai dòng hoặc SHA rút gọn thì từ chối. `--frozen` cũng phải là SHA đầy đủ.
+3. **Held-out không nhận `--ids` và `--runs` khác 3:** chạy một phần là xem trước số held-out.
+4. **Kiểm chéo thêm nội dung trùng** (sau chuẩn hoá, không phân biệt hoa thường), theo protocol §4. Id phải mang tiền tố của tập (`dev-`, `heldout-`). Cả hai file được đọc và kiểm ở mọi lượt chạy, kể cả dev.
+5. **Chạy lại (EV-04)** dùng cache riêng theo số lần đã có kết quả, để không phát lại bản ghi lần trước. Lý do được ghi vào JSON, summary và dòng B.4.
+6. **Bảng chấm** `…-grading.md` được ghi cạnh kết quả ở mọi lượt chạy (seed `20261130`). Bản ghi từng lượt có thêm `checks` (`<loại>:<trạng thái>`) để người chấm đối chiếu.
+7. **`template`:** gán cho cả 65 câu. 25 câu cũ chỉ được thêm trường này, nội dung và nhãn giữ nguyên; `casesSha256` của tập dev đổi.
+
+**Đã kiểm 30/11 ở local:** `npm run verify` (1144 test đạt; 146 test tích hợp bỏ qua vì không có `DATABASE_URL`). Chạy thử các chặn và việc ghi file trên bản sao repo với LLM giả và held-out giữ chỗ. Sau đó, cùng ngày: thử một câu dev với Groq thật và chạy held-out một lần (78 lượt, các chặn không báo lỗi). **Chưa chạy:** cả tập dev 39 câu; **chưa chấm** bảng giải thích.
+
+**Khác thứ tự §4, owner đồng ý 30/11:** held-out chạy ngày 30/11, trước khi deploy bản đóng băng và chạy E2E production; không chạy lại cả tập dev trước đóng băng (owner yêu cầu chỉ chạy vừa đủ).
+
+**Hạn chế của chặn:** chỉ nhận ra lần chạy trước khi `casesSha256` trùng (đúng §4.2). Sửa file held-out rồi commit thì chặn này không thấy; việc đó do quy tắc SO-09-AC02 và lịch sử git giữ.

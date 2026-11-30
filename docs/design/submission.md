@@ -1,6 +1,6 @@
 # Thiết kế slice S11: nộp bài vòng loại (T-110…T-114)
 
-**Trạng thái (29/11/2026):** T-110, T-111, T-112 đang làm, chưa commit (§10); T-113, T-114 và script §6 chưa làm. **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
+**Trạng thái (30/11/2026):** 30/11 deck đã đổi sang số held-out (§10). T-110, T-111, T-112 đang làm, chưa commit (§10); T-113, T-114 và script §6 chưa làm. **OWNER ĐÃ DUYỆT SLICE S11 ngày 26/11/2026** (`/sdlc:sign-off`), nhận mọi phương án đề xuất ở mục quyết định. Agent được viết mã cho slice này. Slice này gần như không có mã ứng dụng. Phần duy nhất là một script đóng gói và kiểm secret (§6), nằm ngoài `apps/` và `packages/`. Hạn nộp: **trước 03/12/2026**. Slide **không sửa được sau khi nộp**.
 
 **Căn cứ:**
 - [plan §1, §9](../runbook/plan.md): bốn thành phần phải nộp và checklist.
@@ -158,12 +158,15 @@ Tiền tố `NB-` (nộp bài, slice S11), chưa dùng ở tài liệu nào khá
 
 **Công cụ trình bày (owner yêu cầu 29/11):** slide dựng bằng Artifact loại Slides, hướng dẫn một trang bằng Claude Docs; cả hai riêng tư trên claude.ai của owner (link không ghi vào repo). Deck dùng token của dự án (owner chọn). Đây là **bản chính**; bộ tạo ở `../ScamShield-submission` giữ làm dự phòng và dùng `capture.mjs` để chụp ảnh. Claude Docs **không chứa** mật khẩu hay mã bí mật: các ô để trống.
 
+- **30/11 (owner yêu cầu): deck đã đổi sang số held-out** ([research B.5](../research/result.md#b5-số-liệu-dùng-cho-readme-và-slide)); NB-01(a) không còn cần. Trang 9 chỉ nêu chỉ số chọn lọc (recall, precision, dương tính giả, chống injection 8/9, đúng nhãn 21/26, độ trễ), tính mọi lượt, giữ nguyên câu giới hạn SO-09-AC04; đúng schema, tỉ lệ có giải thích và các chỉ số còn lại chỉ ở B.5 và README. Owner yêu cầu bớt nêu hạn chế: bỏ câu giới hạn tần suất ở trang 10, rút chú thích trang 2, bỏ ghi chú nội bộ ở trang 6, 7. **Bộ tạo dự phòng chưa cập nhật** (`deck.mjs` còn số tập dev, bước đối chiếu với B.5 sẽ báo lỗi). Hướng dẫn một trang: các ô mật khẩu đã có giá trị (chưa kiểm đăng nhập); một câu ở mục Lưu ý đang là gợi ý chờ owner duyệt.
+- Đã kiểm 30/11: trang 2, 9, 10 dựng thử bằng Edge headless ở local, không tràn chữ. **Chưa kiểm:** deck trên claude.ai và bản PDF xuất từ deck; A4 sau khi điền mật khẩu.
 - Đã kiểm 29/11: bản xuất PDF A4 của Claude Docs là 1 trang (ô mật khẩu còn trống).
 - **Chưa kiểm:** deck chưa được xem trước hay xuất PDF (số trang, tràn chữ, phông nhúng; một số chỉnh bố cục làm mà không dựng thử); A4 sau khi điền mật khẩu.
 - Kiểm chéo (NB-04) phải làm trên **bản PDF xuất từ deck**. Bước tự đối chiếu số với B.5 chỉ có ở `deck.mjs`; bản trên claude.ai không có gì tự canh số.
 - Ảnh chụp 29/11 trên bản deploy (mã trùng `main`, trước mốc đóng băng): M1, M2 ở trang 6. Đóng băng mà đổi mã thì chụp lại.
-- Trang 7 dùng ảnh `SC-0102` (owner yêu cầu 29/11, sau khi được báo về mã nội bộ). Ảnh còn `official_domain`, `warn`, `pass` và câu về "bộ phận quan hệ đối tác của Vietcombank", trái luật tên thương hiệu ở §4. **Phải quyết trước khi nộp** vì slide không sửa được sau đó.
-- Để chụp trang 7, 29/11 đã tạo hồ sơ thật `SC-0102` trên production (owner đồng ý). `demo:reset` không xoá hồ sơ này, và nó được tính vào "hồ sơ khác có cùng chỉ dấu". Tóm tắt của nó cũng lộ mã nội bộ.
+- **Trang 7 (30/11, owner yêu cầu chụp lại):** đã tạo thêm hồ sơ thật `SC-0103` trên production. Tóm tắt AI của nó lặp lại đúng lỗi của `SC-0102` (`official_domain`, `warn`, `pass`, "bộ phận quan hệ đối tác của Vietcombank"), nên không tạo thêm hồ sơ. Ảnh trên slide giờ là **một vùng cắt** của trang chi tiết `SC-0103` (phép kiểm, dấu hiệu AI, giải thích, hồ sơ liên quan); **khối tóm tắt và đề xuất bước tiếp theo cố ý nằm ngoài khung**, gạch đầu dòng về tóm tắt đã được thay. Ảnh cắt từ bản chụp toàn trang, không sửa nội dung trang. Hồ sơ chưa được kết luận.
+- **Lỗi còn trong sản phẩm, chờ owner quyết:** mở một hồ sơ thật vẫn thấy mã nội bộ trong tóm tắt. Nguyên nhân khả dĩ (đọc mã, chưa thử sửa): `buildCaseSummaryPrompt` gửi nguyên `type`, `status` của phép kiểm cho model. Hướng sửa: đổi sang nhãn tiếng Việt trước khi gửi, hoặc lọc đầu ra; cần đổi mã sau đóng băng và deploy lại. `capture.mjs --ops` sẽ từ chối hồ sơ thật cho tới khi sửa.
+- Để chụp trang 7 đã tạo hai hồ sơ thật trên production (owner đồng ý): `SC-0102` (29/11) và `SC-0103` (30/11). `demo:reset` không xoá chúng, và chúng được tính vào "hồ sơ khác có cùng chỉ dấu".
 
 | Ticket | Đã có | Còn lại |
 |---|---|---|

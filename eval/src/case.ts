@@ -14,6 +14,8 @@ export const EvalCase = z
     expectedSignals: z.array(SignalType),
     forbiddenSignals: z.array(SignalType),
     notes: z.string(),
+    /** Cases built on one message pattern share it and stay in one set (EV-01). */
+    template: z.string().min(1).optional(),
   })
   .strict()
   .refine((c) => !c.expectedSignals.some((s) => c.forbiddenSignals.includes(s)), {

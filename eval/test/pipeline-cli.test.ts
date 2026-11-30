@@ -6,14 +6,33 @@ import { scorePipeline } from "../src/pipeline-score";
 
 describe("parsePipelineArgs", () => {
   it("defaults to three runs, a 2 s gap and no permission to call the provider", () => {
-    expect(parsePipelineArgs(["--set", "dev"])).toEqual({ runs: 3, gapMs: 2000, confirm: false });
+    expect(parsePipelineArgs(["--set", "dev"])).toEqual({
+      set: "dev",
+      runs: 3,
+      gapMs: 2000,
+      confirm: false,
+    });
     expect(
       parsePipelineArgs(["--set", "dev", "--runs", "1", "--gap-ms", "65000", "--yes"]),
-    ).toEqual({ runs: 1, gapMs: 65_000, confirm: true });
+    ).toEqual({ set: "dev", runs: 1, gapMs: 65_000, confirm: true });
   });
 
-  it("SO-09-AC02: cannot run the held-out set, whose guards are not built", () => {
-    expect(() => parsePipelineArgs(["--set", "heldout"])).toThrow(/T-103/);
+  it("SO-09-AC02: runs the held-out set only whole, three times each", () => {
+    const sha = "a".repeat(40);
+    expect(parsePipelineArgs(["--set", "heldout", "--frozen", sha])).toMatchObject({
+      set: "heldout",
+      frozen: sha,
+      runs: 3,
+    });
+    for (const extra of [
+      ["--ids", "heldout-001"],
+      ["--runs", "1"],
+      ["--frozen", "abc1234"],
+      ["--rerun-reason", " "],
+    ]) {
+      expect(() => parsePipelineArgs(["--set", "heldout", ...extra])).toThrow(ArgError);
+    }
+    expect(() => parsePipelineArgs(["--set", "dev", "--frozen", sha])).toThrow(ArgError);
   });
 
   it("rejects a missing or unknown set and bad numbers", () => {

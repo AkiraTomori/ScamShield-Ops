@@ -10,6 +10,8 @@ export interface PipelineRunRecord {
   inconclusiveReason: InconclusiveReason | null;
   rule: RuleCode;
   signals: SignalType[];
+  /** `<check type>:<status>`, for the grading sheet. Records written before 30/11 lack it. */
+  checks?: string[];
   explanation: string | null;
   explanationFailure: string | null;
   signalsFailure: AnalysisTrace["signalsFailure"];

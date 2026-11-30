@@ -1,7 +1,7 @@
 import type { AnalysisResult, Check, Indicator, Signal } from "@scamshield/shared";
 
 /**
- * Hand-made results for the view-model tests and the `/xem-truoc` preview (scamshield-ui §4, U-04).
+ * Hand-made results for the view-model tests (scamshield-ui §4).
  * Check shapes follow the pipeline. Only reserved domains and the invented brand "Ví XYZ".
  */
 

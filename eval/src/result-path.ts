@@ -2,8 +2,8 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 /**
- * Where a run's files go: `<dir>/<date>-<set>-<commit>` plus `.json` and `-summary.md`
- * (eval-suite §3.3). Research B.4 cites these files, so a later run gets `-2`, `-3`, … instead.
+ * Where a run's files go: `<dir>/<date>-<set>-<commit>` plus `.json`, `-summary.md`
+ * and `-grading.md` (eval-suite §3.3). Research B.4 cites these files, so a later run gets `-2`, `-3`, … instead.
  */
 export function freeResultBase(
   dir: string,
@@ -11,7 +11,8 @@ export function freeResultBase(
   exists: (path: string) => boolean,
 ): string {
   const first = join(dir, `${name.date}-${name.set}-${name.commit}`);
-  const taken = (base: string) => exists(`${base}.json`) || exists(`${base}-summary.md`);
+  const taken = (base: string) =>
+    [".json", "-summary.md", "-grading.md"].some((suffix) => exists(`${base}${suffix}`));
   let base = first;
   for (let n = 2; taken(base); n++) base = `${first}-${n}`;
   return base;
