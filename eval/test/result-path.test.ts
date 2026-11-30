@@ -27,6 +27,12 @@ describe("freeResultBase (eval-suite §3.3)", () => {
     const first = "/r/2026-11-27-dev-5bd4728";
     expect(freeResultBase("/r", NAME, taken(`${first}-summary.md`))).toBe(`${first}-2`);
   });
+
+  // A one-shot held-out run must not fail on its last file.
+  it("treats a lone grading sheet as taken too", () => {
+    const first = "/r/2026-11-27-dev-5bd4728";
+    expect(freeResultBase("/r", NAME, taken(`${first}-grading.md`))).toBe(`${first}-2`);
+  });
 });
 
 describe("writeNewFile", () => {

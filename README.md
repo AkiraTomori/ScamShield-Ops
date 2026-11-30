@@ -59,7 +59,7 @@ flowchart LR
 
 ## Kết quả đánh giá
 
-**Số trên tập dev, không phải held-out.** Tập dev là tập đã dùng để chọn model và chỉnh prompt. Tập held-out chưa được tạo và chưa chạy.
+**Số trên tập dev, không phải held-out.** Tập dev là tập đã dùng để chọn model và chỉnh prompt. Tập held-out đã soạn, **chưa chạy**.
 
 Lượt chạy 27/11/2026: 20 câu tự soạn × 3 lần, commit `5bd4728` (cây làm việc có thay đổi), model `qwen/qwen3.8-27b`, `signals-v1` + `explain-v3` / `rules-v1`. Không lưu DB, tra cứu ngoài tắt. File: [`eval/results/2026-11-27-dev-5bd4728-summary.md`](eval/results/2026-11-27-dev-5bd4728-summary.md).
 
@@ -89,7 +89,7 @@ Precision và recall tính `suspicious` là cảnh báo, nên không cho thấy 
 **Giới hạn đã biết:**
 
 - Chưa tra cứu ngoài (RDAP, Google Safe Browsing).
-- Bộ eval chưa đạt 60–100 tình huống, chưa có tập held-out.
+- Bộ eval có 65 tình huống (39 dev, 26 held-out), 40 câu trong đó do công cụ AI soạn và owner duyệt nhãn; số liệu ở trên đo trên 20 câu dev đầu tiên, held-out chưa chạy.
 - Gói Groq đang dùng giới hạn tần suất: gửi nhiều tin liên tiếp thì phần giải thích hoặc tóm tắt AI có thể vắng, một số tin ra *Chưa đủ thông tin để kết luận*.
 - Request đầu tiên sau lúc nhàn rỗi có thể trả lỗi; thử lại. (Đã thấy khi app chạy ở local trỏ Supabase; chưa kết luận được cho bản deploy.)
 
@@ -100,7 +100,7 @@ Precision và recall tính `suspicious` là cảnh báo, nên không cho thấy 
 | `apps/web` | Next.js: giao diện ScamShield (`/`, `/tra-cuu`), FraudOps (`/ops`) và API (route handlers), deploy một lần lên Vercel |
 | `packages/core` | Nghiệp vụ không phụ thuộc Next.js, eval gọi trực tiếp: DB (schema 9 bảng, migration), HTTP client có allowlist, client Groq, pipeline phân tích (che dữ liệu, chỉ dấu, kiểm URL, quy tắc verdict, giải thích, lưu, rate limit), báo cáo, hồ sơ, đăng nhập, kết luận, danh sách chỉ dấu đã xác minh |
 | `packages/shared` | Zod schema (request/response, đầu ra LLM), mã lỗi kèm câu tiếng Việt, dữ liệu thương hiệu và tin demo (`data/`) |
-| `eval` | Bộ tình huống có nhãn (`eval/cases/`, hiện 25 câu dev) và script đánh giá (`npm run eval -- --set dev` cho cả pipeline, `npm run eval:q08` cho thử model) |
+| `eval` | Bộ tình huống có nhãn (`eval/cases/`, 39 câu dev, 26 câu held-out) và script đánh giá (`npm run eval -- --set dev|heldout` cho cả pipeline, `npm run eval:q08` cho thử model) |
 | `docs` | Tài liệu sản phẩm và kỹ thuật, viết bằng tiếng Việt |
 | `tools/sdlc-kit` | Submodule quy trình SDLC cho coding agent ([my-sdlc-kit](https://github.com/AkiraTomori/my-sdlc-kit)) |
 
@@ -191,7 +191,7 @@ Hạ tầng: Vercel (web + API), Supabase chỉ làm PostgreSQL managed, Docker 
 | [Bảng xếp hạng TLD của Interisle, 5/2025–4/2026](https://www.cybercrimeinfocenter.org/phishing-activity-in-tlds-may-april-2026) | Công bố công khai | Danh sách TLD rủi ro trong cùng file |
 | Tên miền chính thức của 18 ví và ngân hàng | Tra từ website chính thức của từng bên (24/11/2026) | `packages/shared/data/brands.json` |
 
-Biểu tượng là SVG tự vẽ, không dùng thư viện icon. Không dùng logo hay màu nhận diện của tổ chức nào; tên thương hiệu chỉ xuất hiện như nội dung được phân tích. Tin mẫu, tin demo, hồ sơ mẫu và bộ eval do đội tự soạn, không chứa thông tin người thật.
+Biểu tượng là SVG tự vẽ, không dùng thư viện icon. Không dùng logo hay màu nhận diện của tổ chức nào; tên thương hiệu chỉ xuất hiện như nội dung được phân tích. Tin mẫu, tin demo, hồ sơ mẫu và bộ eval do đội tự soạn (40 câu eval thêm ngày 30/11 do công cụ AI soạn, owner duyệt nhãn), không chứa thông tin người thật.
 
 ### Công cụ AI
 

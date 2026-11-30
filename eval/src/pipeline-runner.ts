@@ -54,6 +54,7 @@ export async function runPipelineCase(
     inconclusiveReason: result.inconclusiveReason,
     rule: result.rule,
     signals: result.signals.map((s) => s.type),
+    checks: result.indicators.flatMap((i) => i.checks.map((c) => `${c.type}:${c.status}`)),
     explanation: result.explanation,
     explanationFailure: trace.explanationFailure,
     signalsFailure: trace.signalsFailure,

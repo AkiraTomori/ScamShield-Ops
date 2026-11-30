@@ -1,6 +1,6 @@
 # Cài đặt và bring-up (local)
 
-**Trạng thái (29/11/2026):** bản nháp; thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), đã deploy 29/11 (§6.5); đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, đã deploy 29/11); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, đã merge, PR #54) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
+**Trạng thái (30/11/2026):** bản nháp; §3c thêm held-out (T-101 xong ở local 30/11, nhánh `feat/s10-eval`, chưa push); thêm mục E2E (§1) và viết lại mục deploy Vercel (§6), đã deploy 29/11 (§6.5); đăng nhập FraudOps (T-060, đã merge, PR #51); có `POST /api/analyses` (PR #46, đã merge, đã deploy 29/11); runner eval dev (§3c) đã merge (PR #47); có slice nền móng, schema P0 (seed/reset T-090 xong ở local, seed đã chạy trên Supabase, đã merge, PR #54) và runner thử model S2 (đã merge vào `main`, PR #4; đã chạy Groq thật 21–23/11). Phần deploy (Supabase, Vercel) là việc của owner, xem [system-design §8](../architecture/system-design.md#8-việc-owner-phải-làm-agent-không-làm-thay).
 
 ## 1. Chạy lần đầu
 
@@ -91,7 +91,7 @@ npm run eval:q08 -- --models <a>,<b> --runs 3 --confirm    # chạy thật (tố
 - Đầu ra thô ở `eval/.cache/q08/` (gitignore); kết quả đã tổng hợp ở `eval/results/q08-<ngày>-<commit>.json` và bảng chấm tiếng Việt `eval/results/q08-grading-<model>__<hash câu>__<tag prompt>.md` (commit được; runner không ghi đè bảng đã có điểm). Dừng bằng Ctrl+C rồi chạy lại với `--resume`.
 - Tên model không ghi cứng: lấy từ `--list-models`, ghi vào [research A.6](../research/result.md).
 
-## 3c. Eval cả pipeline trên tập dev (slice S10, một phần)
+## 3c. Eval cả pipeline (slice S10)
 
 ```bash
 npm run eval -- --set dev --gap-ms 65000        # chỉ in ước tính, không gọi
@@ -102,7 +102,15 @@ npm run eval -- --set dev --gap-ms 65000 --yes  # chạy thật (tốn tiền, h
 - Cần `GROQ_API_KEY`, `GROQ_MODEL_SIGNALS`, `GROQ_MODEL_EXPLAIN` trong `.env` hoặc môi trường (`GROQ_REASONING_EFFORT` mặc định `low`). Không cần DB: không lưu, không rate limit, không trần gọi, không tra cứu ngoài.
 - Không tự thử lại khi Groq trả 429, giống production; lượt đó vẫn được tính. `--gap-ms` giãn cách các lượt.
 - Bị ngắt thì chạy lại cùng lệnh: lượt đã xong đọc từ `eval/.cache/pipeline/`. Khoá cache gồm commit HEAD, không gồm thay đổi chưa commit: sửa pipeline mà chưa commit thì xoá cache trước khi chạy lại.
-- Kết quả: `eval/results/<ngày>-dev-<commit>.json` và `…-summary.md` (có sẵn một dòng cho [research B.4](../research/result.md)). File cùng ngày và commit đã có thì lượt mới ghi thành `…-2`, `…-3`; lệnh chạy thử (không `--yes`) in tên sẽ dùng.
+- Kết quả: `eval/results/<ngày>-dev-<commit>.json`, `…-summary.md` (có sẵn một dòng cho [research B.4](../research/result.md)) và `…-grading.md` (chấm tay 15 giải thích). File cùng ngày và commit đã có thì lượt mới ghi thành `…-2`, `…-3`; lệnh chạy thử (không `--yes`) in tên sẽ dùng.
+
+Tập held-out (T-103), **chỉ chạy một lần**, sau khi vai A duyệt nhãn và đã đóng băng (T-102):
+
+1. Commit mọi thứ, gồm `eval/cases/heldout.jsonl`. Commit đó là commit đóng băng.
+2. Ghi SHA đầy đủ (`git rev-parse HEAD`) vào dòng `**Commit đóng băng:**` ở [research B.4](../research/result.md#b4-nhật-ký-chạy). Không commit thêm trước khi chạy.
+3. `npm run eval -- --set heldout --frozen <sha> --gap-ms 65000` in ước tính; thêm `--yes` để chạy.
+
+Runner từ chối khi `<sha>` khác `HEAD` hoặc khác dòng đóng băng, khi còn thay đổi chưa commit (trừ `result.md` và `eval/results/`), hoặc khi đã có kết quả cho cùng bộ câu mà không có `--rerun-reason "<lý do>"` (chỉ dùng cho sự cố hạ tầng, EV-04).
 
 ## 4. Migration
 

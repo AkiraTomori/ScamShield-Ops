@@ -1,6 +1,6 @@
 # ScamShield Ops — Thử nghiệm và kết quả đánh giá
 
-**Trạng thái (29/11/2026):** BẢN NHÁP; B.5 có bảng số **tạm** trên tập dev cho bài nộp (NB-01a, chờ owner xác nhận; chưa có số held-out); **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), thêm lượt riêng 5 tin demo 29/11; held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
+**Trạng thái (30/11/2026):** BẢN NHÁP; 30/11 thêm dòng **Commit đóng băng** ở B.4 (chưa ghi SHA) và held-out nháp 26 câu (chưa chạy); B.5 có bảng số **tạm** trên tập dev cho bài nộp (NB-01a, chờ owner xác nhận; chưa có số held-out); **Phần A có số liệu thật (21/11, 20 câu dev, 3 model, gói miễn phí) và Q-08 đã chốt 22/11 (A.7)**; Phần B: tập dev đã chạy một lượt 27/11 (B.4), thêm lượt riêng 5 tin demo 29/11; held-out chưa tạo. File này định nghĩa cách thử chọn model (Q-08) và cách chạy bộ eval (SO-09), kèm bảng kết quả. **Chỉ ghi số đã thật sự chạy**; mỗi lần chạy ghi ngày, commit, model và người chạy. Không điền số ước lượng.
 
 Căn cứ: [spec](../spec/ScamShield-v1.md) Q-08, SO-03, SO-09; [contracts](../architecture/contracts.md) §7 (đầu ra LLM); [plan](../runbook/plan.md) §4 (hạn Q-08 là 22/11), §5 (chạy eval toàn bộ nhiều lần phải hỏi owner).
 
@@ -170,6 +170,9 @@ Kết quả ghi thành file trong `eval/results/<ngày>-<tập>-<commit>.json` v
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-27 | dev | 5bd4728 (cây làm việc có thay đổi) | qwen/qwen3.8-27b | signals-v1+explain-v3 / rules-v1 | 100% (24/24) | 100% (24/24) | 0% (0/15) | 72% (86/120) | 25% (3/12) | 100% (9/9) | 2,3 s / 3,3 s | 100% (20/20) | Xem ghi chú bên dưới |
 | 2026-11-29 | dev (5 tin demo) | b6be5eb (cây làm việc có thay đổi) | qwen/qwen3.8-27b | signals-v1+explain-v3 / rules-v1 | 100% (12/12) | 100% (12/12) | 0% (0/3) | 63% (19/30) | — (0/0) | — (0/0) | 1,8 s / 2,6 s | 100% (5/5) | **Chạy một phần** (`dev-021…025`); xem ghi chú |
+| 2026-11-30 | dev | 6e79d2d (cây làm việc có thay đổi) | qwen/qwen3.8-27b | signals-v1+explain-v3 / rules-v1 | 100% (1/1) | 100% (1/1) | — (0/0) | 50% (1/2) | — (0/0) | — (0/0) | 2,0 s / 2,0 s | — (0/0) | chạy một phần: dev-026; 0/1 lượt mất verdict và 1/1 lượt mất giải thích vì 429, sự cố hoặc quá giờ; tra cứu ngoài tắt |
+
+**Ghi chú lượt 30/11 (`dev-026`, 1 lượt).** Chỉ để thử runner mới với Groq thật trước khi đóng băng; **không phải số đánh giá**. Verdict `high_risk` đúng nhãn; lời gọi giải thích bị 429. **Không chạy lại cả tập dev trước đóng băng** (design S10 §4.1 bước 2 dự kiến có): owner yêu cầu 30/11 chỉ chạy vừa đủ vì hạn mức; phiên này không đổi prompt, quy tắc verdict hay danh sách. Vì vậy 14 câu dev mới chưa được đo, trừ `dev-026`.
 
 **Ghi chú lượt 29/11 (5 tin demo × 3 lần, `--ids`; owner đồng ý chạy, T-093).** File: `eval/results/2026-11-29-dev-ids-b6be5eb.json` và `…-summary.md`, `casesSha256` bắt đầu `fdfe2f183161` (tập dev giờ 25 câu, nên không so thẳng với lượt 27/11). **Không phải số của cả tập, không dùng cho slide.**
 
@@ -197,11 +200,15 @@ Kết quả ghi thành file trong `eval/results/<ngày>-<tập>-<commit>.json` v
 - Năm câu này trùng với mô phỏng ở [analysis-pipeline §13](../design/analysis-pipeline.md#13-ghi-chú-cài-đặt-26112026) (signal lấy đúng theo nhãn). Chưa sửa quy tắc, ngưỡng hay nhãn.
 - **Giới hạn:** 20 câu tự soạn, đã dùng để chọn model (Q-08). Số này để chỉnh trên tập dev, **không** dùng cho README hay slide (B.5 lấy từ held-out). *Ngoại lệ từ 29/11: dùng tạm theo NB-01(a), có ghi nhãn tập dev; xem B.5.*
 
+**Commit đóng băng** (T-102). Dòng nhãn dưới đây được runner đọc khi chạy `--set heldout` ([design S10 §4.2](../design/eval-suite.md#42-chạy-held-out-một-lần-0112-t-103)): thay `chưa ghi` bằng SHA đầy đủ 40 ký tự, giữ nguyên phần nhãn và chỉ có một dòng như vậy.
+
+**Commit đóng băng:** chưa ghi
+
 ### B.5 Số liệu dùng cho README và slide
 
 *Chỉ điền từ **một** lần chạy tập `heldout` sau khi đóng băng.* Kèm câu giới hạn: bộ dữ liệu nhỏ, tự soạn, không chứng minh phát hiện được mọi hình thức lừa đảo (SO-09-AC04).
 
-**Số held-out: chưa có** (`heldout.jsonl` chưa tạo, chưa chạy).
+**Số held-out: chưa có.** `heldout.jsonl` (26 câu) soạn 30/11, owner duyệt nhãn 30/11, **chưa chạy**.
 
 **Số tạm cho bài nộp, tập dev** (phương án dự phòng NB-01(a) ở [design S11 §8](../design/submission.md#8-quyết-định-owner-chốt-26112026); owner yêu cầu 29/11 làm T-110…T-112 không chờ held-out). Mọi chỗ trích phải ghi **"tập dev, đã dùng để chỉnh"** và kèm câu giới hạn ở trên trên cùng trang; không được gọi là held-out. Có số held-out thì thay toàn bộ bảng này.
 
@@ -230,5 +237,5 @@ Nguồn: lượt 27/11 ở B.4 (20 câu × 3 lần, commit `5bd4728` cây làm v
 | Duyệt ngưỡng A.5 (đã duyệt 21/11) và định dạng B.2 | Owner | 21/11 |
 | Duyệt slice script thử model trong `eval/` | Owner | Đã yêu cầu cài đặt 21/11 (xem lại khi review) |
 | Chạy thử model, điền A.6, chốt Q-08 | Đội + owner | 22/11 |
-| Hoàn thành 60–100 tình huống, chia dev/held-out | Đội | trước 30/11 |
+| Hoàn thành 60–100 tình huống, chia dev/held-out | Đội | trước 30/11. 30/11: đủ 65 câu (39 dev, 26 held-out); 40 câu mới do agent soạn, owner duyệt nhãn 30/11 |
 | Chạy held-out một lần, điền B.4, B.5 | Đội | 01–02/12 |

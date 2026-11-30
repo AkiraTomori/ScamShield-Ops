@@ -117,6 +117,11 @@ export function pricesFor(
 }
 
 export interface PipelineArgs {
+  set: "dev" | "heldout";
+  /** Held-out only: the full SHA of the frozen commit (eval-suite §4.2). */
+  frozen?: string;
+  /** Held-out only: why the same cases are run a second time (EV-04). */
+  rerunReason?: string;
   runs: number;
   gapMs: number;
   /** Without it the runner only prints the estimate and calls nothing. */
@@ -136,7 +141,7 @@ export function selectCases<C extends { id: string }>(
   return cases.filter((c) => ids.includes(c.id));
 }
 
-/** `npm run eval` (eval-suite §3). Only the dev set for now. */
+/** `npm run eval` (eval-suite §3, §4.2). */
 export function parsePipelineArgs(argv: readonly string[]): PipelineArgs {
   const { values } = parseArgs({
     args: [...argv],
@@ -146,22 +151,38 @@ export function parsePipelineArgs(argv: readonly string[]): PipelineArgs {
       "gap-ms": { type: "string", default: "2000" },
       yes: { type: "boolean", default: false },
       ids: { type: "string" },
+      frozen: { type: "string" },
+      "rerun-reason": { type: "string" },
     },
     strict: true,
   });
-  if (values.set === "heldout") {
-    throw new ArgError(
-      "--set heldout is not available: the freeze guards (T-103) are not built yet",
-    );
-  }
-  if (values.set !== "dev") throw new ArgError("--set dev is required");
+  const set = values.set;
+  if (set !== "dev" && set !== "heldout") throw new ArgError("--set dev|heldout is required");
   const runs = Number(values.runs);
   if (!Number.isInteger(runs) || runs < 1 || runs > 10) throw new ArgError("--runs must be 1..10");
   const gapMs = Number(values["gap-ms"]);
   if (!Number.isInteger(gapMs) || gapMs < 0) {
     throw new ArgError("--gap-ms must be a non-negative integer");
   }
-  const args: PipelineArgs = { runs, gapMs, confirm: values.yes };
+  const args: PipelineArgs = { set, runs, gapMs, confirm: values.yes };
+  const frozen = values.frozen?.trim().toLowerCase();
+  const rerunReason = values["rerun-reason"]?.trim();
+  if (set === "dev" && (frozen !== undefined || rerunReason !== undefined)) {
+    throw new ArgError("--frozen and --rerun-reason are for --set heldout");
+  }
+  if (set === "heldout") {
+    // A part of the set, or a run with fewer repeats, would be a look at the held-out numbers.
+    if (values.ids !== undefined) throw new ArgError("--ids cannot be used with --set heldout");
+    if (runs !== 3) throw new ArgError("--set heldout runs every case 3 times (research B.3)");
+    if (frozen !== undefined) {
+      if (!/^[0-9a-f]{40}$/.test(frozen)) throw new ArgError("--frozen needs the full 40-hex SHA");
+      args.frozen = frozen;
+    }
+    if (rerunReason !== undefined) {
+      if (rerunReason === "") throw new ArgError("--rerun-reason cannot be empty");
+      args.rerunReason = rerunReason;
+    }
+  }
   if (values.ids === undefined) return args;
   const ids = values.ids
     .split(",")
