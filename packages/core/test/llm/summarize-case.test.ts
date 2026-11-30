@@ -7,7 +7,7 @@ import {
   summarizeCase,
   type CaseSummaryInput,
 } from "../../src/llm";
-import { CASE_SUMMARY_SYSTEM_PROMPT } from "../../src/llm/prompts/case-summary-v1";
+import { CASE_SUMMARY_SYSTEM_PROMPT } from "../../src/llm/prompts/case-summary-v2";
 import { fakeLlm, makeDeps, okText } from "./helpers";
 
 const INPUT: CaseSummaryInput = {
@@ -35,7 +35,7 @@ describe("summarizeCase", () => {
       nextSteps: STEPS,
       promptVersion: CASE_SUMMARY_PROMPT_VERSION,
     });
-    expect(CASE_SUMMARY_PROMPT_VERSION).toBe("case-summary-v1");
+    expect(CASE_SUMMARY_PROMPT_VERSION).toBe("case-summary-v2");
   });
 
   it("keeps message and note in their own delimited blocks, never in the system prompt", async () => {

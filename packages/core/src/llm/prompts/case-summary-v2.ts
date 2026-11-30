@@ -1,7 +1,12 @@
 import type { SignalSource } from "@scamshield/shared";
+import {
+  CASE_SUMMARY_LABELS as LABELS,
+  describeCheckDetail,
+  labelFor,
+} from "./case-summary-labels";
 import { safeNonce, stripDelimiters } from "./delimiters";
 
-export const PROMPT_VERSION = "case-summary-v1";
+export const PROMPT_VERSION = "case-summary-v2";
 
 export const CASE_SUMMARY_SYSTEM_PROMPT = `Bạn tóm tắt một báo cáo tin nhắn đáng ngờ cho nhân viên điều tra. Nhân viên tự đọc bằng chứng và tự kết luận; bạn chỉ tóm lại và gợi ý bước kiểm tra tiếp theo.
 
@@ -19,6 +24,8 @@ NỘI DUNG
 - Không đề xuất mở hay truy cập đường dẫn trong tin.
 - Không đề xuất khoá tài khoản, chặn giao dịch hay phong toả tiền: hệ thống không làm những việc đó.
 - Không gọi bất kỳ ai là "kẻ lừa đảo": mô tả tin nhắn, không kết luận về con người.
+- Không đề xuất liên hệ, hỏi hay xác nhận với tổ chức được nhắc trong tin, và không gợi ý rằng đội vận hành có quan hệ với tổ chức đó. Chỉ đề xuất việc đối chiếu được bằng dữ liệu của đội vận hành.
+- Viết bằng lời thường. Không viết tên trường JSON, mã nội bộ hay từ có dấu gạch dưới.
 - TUYỆT ĐỐI không viết các từ sau, kể cả khi đứng sau chữ "không": "an toàn", "chắc chắn", "đảm bảo", "bảo đảm", "tuyệt đối", và không dùng ký hiệu %.
 
 ĐỊNH DẠNG ĐẦU RA
@@ -44,10 +51,30 @@ export interface CaseSummaryPrompt {
   sentData: string;
 }
 
+/** The report data with every internal code replaced by the words the UI shows for it. */
+function inWords({ verdict, riskTypes, channel, signals, checks }: CaseSummaryInput) {
+  return {
+    verdict: labelFor(LABELS.verdict, verdict),
+    riskTypes: riskTypes.flatMap((type) => labelFor(LABELS.riskType, type) ?? []),
+    channel: labelFor(LABELS.channel, channel),
+    signals: signals.flatMap(({ type, source, evidence }) => {
+      const name = labelFor(LABELS.signalType, type);
+      return name ? [{ type: name, source: labelFor(LABELS.signalSource, source), evidence }] : [];
+    }),
+    checks: checks.flatMap(({ type, status, detail }) => {
+      const name = labelFor(LABELS.checkType, type);
+      const result = labelFor(LABELS.checkStatus, status);
+      return name && result
+        ? [{ type: name, status: result, detail: describeCheckDetail(type, status, detail) }]
+        : [];
+    }),
+  };
+}
+
 export function buildCaseSummaryPrompt(input: CaseSummaryInput, random: string): CaseSummaryPrompt {
   const nonce = safeNonce(random);
-  const { content, note, verdict, riskTypes, channel, signals, checks } = input;
-  const data = stripDelimiters(JSON.stringify({ verdict, riskTypes, channel, signals, checks }));
+  const { content, note } = input;
+  const data = stripDelimiters(JSON.stringify(inWords(input)));
   const message = stripDelimiters(content);
   const reporterNote = note === null ? null : stripDelimiters(note);
 

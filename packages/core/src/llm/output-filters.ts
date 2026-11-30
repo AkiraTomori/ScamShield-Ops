@@ -1,5 +1,6 @@
 import { fold } from "../text/fold";
 import { normalizeText } from "./json";
+import { INTERNAL_CODES, wordsOf } from "./prompts/case-summary-labels";
 
 /**
  * Filters shared by the text a model writes for people: the explanation (analysis-pipeline §9) and
@@ -9,7 +10,8 @@ export type TextRejection =
   "too_long" | "contains_safe_word" | "contains_percent" | "contains_certainty" | "unknown_number";
 
 /** P1 rules of the case summary only (RP-04). */
-export type CaseSummaryRejection = TextRejection | "labels_person" | "forbidden_action";
+export type CaseSummaryRejection =
+  TextRejection | "labels_person" | "forbidden_action" | "internal_code";
 
 /** Guarantee language the prompts forbid; the filter enforces the same list (normalized text). */
 const CERTAINTY_WORDS = ["chắc chắn", "đảm bảo", "bảo đảm", "tuyệt đối"];
@@ -49,6 +51,15 @@ const plain = (text: string) => fold(normalizeText(text)).text;
 /** Nobody is called a scammer, in the summary or in a step (P1). */
 export function labelsPerson(text: string): boolean {
   return PERSON_LABEL.test(plain(text));
+}
+
+/**
+ * Case summary only: an internal code in text the ops team reads. A word the message or the note
+ * itself contains is a quote, not a leak.
+ */
+export function leaksInternalCode(text: string, userText: string): boolean {
+  const quoted = new Set(wordsOf(userText));
+  return wordsOf(text).some((word) => INTERNAL_CODES.has(word) && !quoted.has(word));
 }
 
 export function proposesForbiddenAction(step: string): boolean {

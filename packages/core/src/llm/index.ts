@@ -35,7 +35,8 @@ export {
   PROMPT_VERSION as CASE_SUMMARY_PROMPT_VERSION,
   buildCaseSummaryPrompt,
   type CaseSummaryInput,
-} from "./prompts/case-summary-v1";
+} from "./prompts/case-summary-v2";
+export { CASE_SUMMARY_LABELS } from "./prompts/case-summary-labels";
 export { CASE_SUMMARY_MAX_CHARS, CASE_SUMMARY_STEP_MAX_CHARS } from "@scamshield/shared";
 export { guardLlm, type GuardOptions } from "./guard";
 export { withRateLimitRetry, type RateLimitRetryOptions } from "./rate-limit-retry";
