@@ -69,11 +69,13 @@ Server đã ghi case nhưng response không tới được trình duyệt (mạn
 
 - **Đầu vào:** nội dung đã che, signal, check, verdict, `riskTypes`, kênh, ghi chú đã che (contracts §7).
 - **Đầu ra:** `LlmCaseSummaryOutput` = `{ summary, nextSteps }`, gồm 3–5 câu và 1–3 bước. Schema này **chưa có** trong `packages/shared/src/llm.ts`, cần thêm.
-- **Prompt:** `packages/core/src/llm/prompts/case-summary-v1.ts`, có `PROMPT_VERSION`, lưu vào `cases.summary_prompt_version`.
+- **Prompt:** `packages/core/src/llm/prompts/case-summary-v2.ts` (v1 tới 30/11), có `PROMPT_VERSION`, lưu vào `cases.summary_prompt_version`.
+- **Không đưa mã nội bộ cho model** (30/11, §14): verdict, `riskTypes`, kênh, loại và nguồn signal, loại, trạng thái và `detail` của check được đổi sang đúng câu chữ của giao diện trước khi gửi.
 - **Gọi model:** `temperature = 0`; sai schema thì thử lại 1 lần nếu còn ≥ 3 giây (giống pipeline §2). Model lấy từ `GROQ_MODEL_EXPLAIN`, không thêm biến môi trường mới.
 - **Bộ lọc sau khi nhận.** Vi phạm thì `aiSummary = null`, không thử lại:
   - Dùng lại bộ lọc của giải thích (write-explanation.ts): độ dài (≤ 1.000 ký tự cho `summary`, ≤ 200 ký tự mỗi bước), cấm `an toàn`, `%`, `chắc chắn`, `đảm bảo`, `bảo đảm`, `tuyệt đối`.
   - Dãy chữ số lạ: so với **nội dung đã che + ghi chú + signal + check**. Prompt này có thấy nội dung tin, nên tập "số đã biết" rộng hơn của giải thích.
+  - **Mã nội bộ** (30/11, §14): tóm tắt hoặc bước còn mã (`official_domain`, `warn`, `pass`…) thì bỏ, trừ từ đã có trong nội dung tin hoặc ghi chú. Chỉ áp cho tóm tắt, không áp cho phần giải thích.
   - *(đề xuất, RP-04)* Chặn theo P1: cấm "kẻ lừa đảo" trong `summary` và `nextSteps`. Cấm `nextSteps` đề xuất "khoá tài khoản", "chặn giao dịch", "phong toả". Nhân viên vẫn tự quyết; bộ lọc chỉ để AI không đề xuất hành động mà hệ thống cấm (SO-06-AC06).
 - **Một hàm, tách khỏi bộ lọc.** Đặt bộ lọc dùng chung vào `packages/core/src/llm/output-filters.ts` để giải thích và tóm tắt dùng cùng một chỗ. Đây là refactor nhỏ của mã S2, thuộc vai A.
 
@@ -274,3 +276,17 @@ Chạy ở local trên commit `7a03690`. Postgres 17 tạm (Docker, đã xoá), 
 - Bộ lọc hành động cấm có thể bỏ oan cả bản tóm tắt: theo dõi log `case_summary_failed` mã `forbidden_action`.
 - Chưa có cách tạo bù tóm tắt khi Groq trả 429: quyết trước đóng băng 30/11.
 
+## 14. Sửa tóm tắt lộ mã nội bộ (30/11/2026)
+
+**Lỗi:** tóm tắt của hồ sơ thật (`SC-0102`, `SC-0103`) in `official_domain`, `warn`, `pass`, `brand vietcombank` và đề xuất "xác nhận với bộ phận quan hệ đối tác của Vietcombank". `case-summary-v1` gửi nguyên mã cho model, bộ lọc không chặn.
+
+**Sửa** (owner yêu cầu 30/11; nhánh `fix/case-summary-codes`, **chưa commit, chưa deploy**):
+
+- `case-summary-v2`: dữ liệu gửi model bằng câu chữ của giao diện; mã hoặc `detail` không biết thì bỏ. Thêm hai luật trong prompt: không đề xuất liên hệ hay gợi ý quan hệ với tổ chức được nhắc trong tin; không viết mã nội bộ.
+- Câu chữ nằm ở `core/src/llm/prompts/case-summary-labels.ts`, là bản sao của `apps/web/src/copy/vi.ts`; test ở `apps/web` giữ hai bản bằng nhau.
+- Lý do bỏ tóm tắt mới trong log: `internal_code`.
+- `CaseSummaryInput`, schema, DB không đổi. Pipeline phân tích và eval không đổi.
+
+**Đã kiểm 30/11 ở local:** `npm run verify` (1159 test đạt; 146 test tích hợp bỏ qua vì không có `DATABASE_URL`). Với Groq thật, tin M1, `qwen/qwen3.8-27b`: 3/3 lượt có tóm tắt, không lượt nào có mã hay chữ "đối tác"; mẫu quá nhỏ để kết luận hết hẳn. **Chưa kiểm:** `next build`, bản deploy, tin khác M1, hồ sơ có ghi chú.
+
+**Giới hạn:** tóm tắt đã lưu không tự tạo lại. Bộ lọc chỉ nhận ra mã viết đúng nguyên dạng. **Chờ owner xác nhận** mục này.

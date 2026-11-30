@@ -6,6 +6,7 @@ import {
 import { parseModelJson } from "./json";
 import {
   labelsPerson,
+  leaksInternalCode,
   proposesForbiddenAction,
   rejectModelText,
   type CaseSummaryRejection,
@@ -14,7 +15,7 @@ import {
   buildCaseSummaryPrompt,
   PROMPT_VERSION,
   type CaseSummaryInput,
-} from "./prompts/case-summary-v1";
+} from "./prompts/case-summary-v2";
 import type { CallOptions, LlmDeps, TokenUsage } from "./types";
 
 /** Reasoning models spend part of this before answering (see SIGNALS_MAX_TOKENS). */
@@ -71,7 +72,8 @@ export async function summarizeCase(
         const parsed = parseModelJson(result.text, LlmCaseSummaryOutput);
         const output = parsed && cleaned(parsed);
         if (output) {
-          const rejection = filterCaseSummary(output, prompt.sentData);
+          const userText = `${input.content}\n${input.note ?? ""}`;
+          const rejection = filterCaseSummary(output, prompt.sentData, userText);
           if (rejection) return fail(rejection);
           return { ok: true, ...output, promptVersion: PROMPT_VERSION, latencyMs, usage };
         }
@@ -105,6 +107,7 @@ function cleaned(output: LlmCaseSummaryOutput): LlmCaseSummaryOutput | undefined
 export function filterCaseSummary(
   output: LlmCaseSummaryOutput,
   sentData: string,
+  userText = "",
 ): CaseSummaryRejection | undefined {
   const texts = [
     { text: output.summary, max: CASE_SUMMARY_MAX_CHARS },
@@ -114,6 +117,7 @@ export function filterCaseSummary(
     const rejection = rejectModelText(text, sentData, max);
     if (rejection) return rejection;
     if (labelsPerson(text)) return "labels_person";
+    if (leaksInternalCode(text, userText)) return "internal_code";
   }
   return output.nextSteps.some(proposesForbiddenAction) ? "forbidden_action" : undefined;
 }
