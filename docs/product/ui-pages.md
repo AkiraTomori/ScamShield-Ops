@@ -97,7 +97,7 @@ Mở ngay dưới kết quả (không chuyển trang, để giữ ngữ cảnh t
 
 **Cần dữ liệu:** danh sách case (mã, thời điểm tạo, verdict engine, loại rủi ro, trạng thái, cờ dữ liệu mẫu, số case liên quan nếu có SO-07), có lọc, tìm, phân trang.
 
-- Bảng, mới nhất trước. Cột: Mã hồ sơ · Thời điểm · Đánh giá của engine (badge verdict) · Loại rủi ro · Trạng thái · (SO-07) "Liên quan: N".
+- Bảng, mới nhất trước. Cột: Mã hồ sơ · Thời điểm · Mức rủi ro (badge verdict; trước 03/12 ghi "Đánh giá của engine") · Loại rủi ro · Trạng thái · (SO-07) "Liên quan: N".
 - Case seed có badge **"Dữ liệu mẫu"** (SO-10-AC03).
 - Bộ lọc: Trạng thái (Chờ xem xét / Đã đóng), Verdict (4 mức). Ô tìm theo mã hồ sơ (SO-06-AC02). Mặc định lọc "Chờ xem xét".
 - Phân trang 25 dòng/trang. Bộ lọc giữ trên URL để tải lại không mất (SO-06-AC05).
@@ -152,7 +152,7 @@ Cắt việc (plan §7 mục 5): bỏ lọc và tìm, giữ sắp xếp mới nh
 
 - Bảng: Chỉ dấu · Loại · Từ hồ sơ (link) · Thời điểm · Người xác nhận.
 - Mỗi dòng có "Gỡ khỏi danh sách" → hộp thoại bắt buộc nhập lý do → xác nhận (SO-08-AC03). Gỡ xong dòng biến mất, có thông báo ngắn.
-- Trống: "Chưa có chỉ dấu nào được xác minh."
+- Trống: "Chưa có chỉ dấu nào được xác minh. Chỉ dấu xuất hiện ở đây khi một hồ sơ được kết luận “Xác nhận lừa đảo”." (03/12 thêm câu giải thích; trước đó chỉ có câu đầu).
 - Cắt SO-08 (plan §7 mục 1) thì bỏ cả trang và mục điều hướng.
 
 ## 8. Quyết định mở cho giao diện

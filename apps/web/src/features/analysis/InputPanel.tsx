@@ -35,7 +35,7 @@ export function InputPanel({
   return (
     <form
       noValidate
-      className="flex flex-col gap-3"
+      className="flex flex-col gap-3 rounded-card border border-border bg-bg p-4 shadow-md sm:p-5"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit();

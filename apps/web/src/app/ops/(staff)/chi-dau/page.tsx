@@ -1,6 +1,7 @@
 import { listConfirmedIndicators, type StaffSession } from "@scamshield/core";
 import { parseRuntimeDatabaseEnv } from "@scamshield/shared";
 import { Suspense } from "react";
+import { OPS_MAIN } from "../../../../components/ops-style";
 import { vi } from "../../../../copy/vi";
 import { CaseListSkeleton } from "../../../../features/cases/CaseListSkeleton";
 import type { SearchParams } from "../../../../features/cases/list-url";
@@ -27,9 +28,11 @@ export default async function IndicatorsPage({
   const session = await requireStaffPage(href);
   const t = vi.ops.indicators;
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
-      <h1 className="text-xl font-bold">{t.heading}</h1>
-      <p>{t.intro}</p>
+    <main className={OPS_MAIN}>
+      <div className="flex flex-col gap-1">
+        <h1 className="text-xl font-bold">{t.heading}</h1>
+        <p className="text-text-muted">{t.intro}</p>
+      </div>
       {/* Not loading.tsx, as on the case list: the session redirect must come first. */}
       <Suspense key={href} fallback={<CaseListSkeleton />}>
         <Indicators session={session} page={page} />

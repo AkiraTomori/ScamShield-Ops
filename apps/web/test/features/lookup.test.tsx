@@ -44,7 +44,7 @@ describe("case status page", () => {
     expect(html).toMatch(/<button[^>]*type="submit"[^>]*>Tra cứu<\/button>/);
     expect(html).toContain('method="post"');
     expect(html).toContain(vi.disclaimer);
-    expect([...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])).toEqual(["/"]);
+    expect([...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])).toEqual(["/", "/tra-cuu"]);
   });
 
   it("SO-04-AC04: sends both codes in the body, never in the URL", async () => {

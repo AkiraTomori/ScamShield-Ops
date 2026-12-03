@@ -23,7 +23,7 @@ export function TextArea({ id, label, error, counterId, rows = 6, ...rest }: Tex
         {...fieldAria({ counterId, errorId, hasError: Boolean(error) })}
         id={id}
         rows={rows}
-        className="w-full rounded-control border border-border-strong bg-bg p-3 font-mono text-md aria-invalid:border-danger"
+        className="w-full rounded-control border border-border-strong bg-bg shadow-xs transition-colors duration-150 hover:border-text-muted read-only:bg-surface-subtle p-3 font-mono text-md aria-invalid:border-danger aria-invalid:bg-verdict-high-risk-bg"
       />
       {error ? (
         <p id={errorId} className="text-sm text-danger">

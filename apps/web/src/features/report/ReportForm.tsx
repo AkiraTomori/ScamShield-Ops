@@ -44,7 +44,7 @@ export function ReportForm({
       // Never GET: a submit before hydration must not put anything on the URL.
       method="post"
       aria-label={vi.report.open}
-      className="flex flex-col gap-3 rounded-card border border-border p-4"
+      className="flex animate-fade-up flex-col gap-3 rounded-card border border-border bg-bg p-4 shadow-sm motion-reduce:animate-none"
       onSubmit={(event) => {
         event.preventDefault();
         if (!sending && !gone) onSubmit();
@@ -55,12 +55,16 @@ export function ReportForm({
         className="flex flex-col gap-1"
       >
         <legend className="font-semibold">{vi.report.channelLegend} *</legend>
-        <div className="flex flex-wrap gap-x-4">
+        <div className="flex flex-wrap gap-x-5 gap-y-1">
           {ReportChannel.options.map((option, index) => (
-            <label key={option} className="flex min-h-11 items-center gap-2">
+            <label
+              key={option}
+              className="flex min-h-11 cursor-pointer items-center gap-2 transition-colors duration-150 hover:text-primary has-checked:font-semibold"
+            >
               <input
                 ref={index === 0 ? firstChannelRef : undefined}
                 type="radio"
+                className="size-5 accent-primary"
                 name="channel"
                 value={option}
                 required

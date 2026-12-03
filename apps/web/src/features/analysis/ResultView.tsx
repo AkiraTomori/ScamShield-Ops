@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from "react";
 import type { AnalysisResult } from "@scamshield/shared/analysis";
 import { Button } from "../../components/Button";
+import { CARD, CARD_PADDING } from "../../components/card-style";
 import { Disclaimer } from "../../components/Disclaimer";
 import { IndicatorCard } from "../../components/IndicatorCard";
 import { RedactionNotice } from "../../components/RedactionNotice";
@@ -23,7 +24,10 @@ function Section({
 }) {
   const id = useId();
   return (
-    <section aria-labelledby={id} className={`flex flex-col gap-2 ${className}`}>
+    <section
+      aria-labelledby={id}
+      className={`flex flex-col gap-3 ${className || `${CARD} ${CARD_PADDING}`}`}
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 id={id} className="text-lg font-bold">
           {heading}
@@ -49,11 +53,11 @@ export function ResultView({
   const view = toViewModel(result);
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-4">
       <VerdictBanner verdict={view.verdict}>
         {view.note ? <p className="mt-2 font-semibold">{view.note}</p> : null}
         {view.canRetry && onRetry ? (
-          <div className="mt-3">
+          <div className="mt-3 flex justify-center">
             <Button variant="secondary" onClick={onRetry}>
               {vi.retry}
             </Button>
@@ -68,7 +72,7 @@ export function ResultView({
         <Section
           heading={vi.result.explanationHeading}
           aside={<SourceBadge source="ai" />}
-          className="rounded-card bg-source-ai-bg p-4"
+          className="rounded-card border border-source-ai/20 bg-source-ai-bg p-4 shadow-xs sm:p-5"
         >
           <p className="wrap-anywhere">{view.explanation}</p>
         </Section>
@@ -93,7 +97,7 @@ export function ResultView({
 
       {/* Fixed advice chosen by code, so no AI badge (SO-05-AC03). */}
       <Section heading={vi.result.recommendationsHeading}>
-        <ol className="flex list-decimal flex-col gap-1 pl-6">
+        <ol className="flex list-decimal flex-col gap-2 pl-6 marker:font-bold marker:text-primary">
           {view.recommendations.map((line, index) => (
             <li key={index}>{line}</li>
           ))}

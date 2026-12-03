@@ -23,7 +23,7 @@ export function SampleChips({
         {samples.map((sample) => (
           <Button
             key={sample.id}
-            variant="secondary"
+            variant="chip"
             disabled={disabled}
             onClick={() => onPick(sample.content)}
           >

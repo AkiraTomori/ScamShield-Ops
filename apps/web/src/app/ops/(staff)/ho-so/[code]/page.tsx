@@ -1,6 +1,7 @@
 import { getCaseDetail, listIndicatorsToConfirm } from "@scamshield/core";
 import { parseRuntimeDatabaseEnv } from "@scamshield/shared";
 import { notFound } from "next/navigation";
+import { OPS_MAIN } from "../../../../../components/ops-style";
 import { CaseDetailView } from "../../../../../features/cases/CaseDetailView";
 import { caseHref } from "../../../../../features/cases/list-url";
 import { getDeps } from "../../../../../server/deps";
@@ -22,7 +23,7 @@ export default async function CasePage({ params }: { params: Promise<{ code: str
       ? await listIndicatorsToConfirm(session, detail.caseId, deps)
       : [];
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-4">
+    <main className={OPS_MAIN}>
       <CaseDetailView detail={detail} toConfirm={toConfirm} />
     </main>
   );

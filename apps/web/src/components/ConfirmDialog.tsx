@@ -45,7 +45,7 @@ export function ConfirmDialog({
         event.preventDefault();
         close(onCancel);
       }}
-      className="m-auto w-full max-w-sm rounded-card border border-border-strong bg-bg p-4 text-text backdrop:bg-text/50"
+      className="m-auto w-full max-w-sm rounded-card border border-border bg-bg p-5 text-text shadow-xl backdrop:bg-text/50 backdrop:backdrop-blur-sm open:animate-fade-up motion-reduce:animate-none"
     >
       <p id={messageId} className="font-semibold">
         {message}

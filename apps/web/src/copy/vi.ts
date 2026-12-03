@@ -128,7 +128,7 @@ export const vi = {
     list: {
       filtersLabel: "Lọc hồ sơ",
       statusLabel: "Trạng thái",
-      verdictLabel: "Đánh giá của engine",
+      verdictLabel: "Mức rủi ro",
       codeLabel: "Tìm mã hồ sơ",
       codeHint: "Khi tìm theo mã, bộ lọc trạng thái được bỏ qua.",
       all: "Tất cả",
@@ -179,24 +179,24 @@ export const vi = {
       contentHeading: "Nội dung (đã che dữ liệu nhạy cảm)",
       noteHeading: "Ghi chú của người báo cáo",
       noNote: "Không có ghi chú.",
-      engineHeading: "Đánh giá của engine",
+      engineHeading: "Mức rủi ro theo quy tắc của hệ thống",
       risks: "Loại rủi ro",
-      rule: "Quy tắc kích hoạt",
+      rule: "Căn cứ của mức rủi ro",
       // design-system §3.
       rules: {
-        R0: "AI không chạy được",
-        R1: "Bằng chứng đã xác minh hoặc danh sách đen",
-        R2: "Câu lệnh nhắm vào AI kèm dấu hiệu khác",
-        R3: "Tên miền đánh lừa + đòi thông tin hoặc tiền",
-        R4: "Đòi thông tin bảo mật kèm đe doạ/gấp/đường dẫn",
-        R5: "Từ hai dấu hiệu mạnh",
-        R6: "Một dấu hiệu mạnh",
-        R7: "Nhiều dấu hiệu vừa/yếu",
-        R8: "Thiếu bằng chứng",
-        R9: "Không có dấu hiệu",
+        R0: "Bước AI không chạy được",
+        R1: "Trùng thông tin đã xác minh hoặc có trong danh sách đen",
+        R2: "Tin cố ra lệnh cho AI, kèm dấu hiệu khác",
+        R3: "Tên miền giả mạo, kèm đòi thông tin hoặc tiền",
+        R4: "Đòi thông tin bảo mật, kèm đe doạ, thúc giục hoặc đường dẫn",
+        R5: "Có từ hai dấu hiệu mạnh",
+        R6: "Có một dấu hiệu mạnh",
+        R7: "Có nhiều dấu hiệu nhẹ",
+        R8: "Chưa đủ thông tin để đánh giá",
+        R9: "Không thấy dấu hiệu nào",
       } satisfies Record<RuleCode, string>,
-      indicatorsHeading: "Chỉ dấu và phép kiểm",
-      checkSignalsHeading: "Dấu hiệu do kiểm tra",
+      indicatorsHeading: "Thông tin trong tin nhắn và kết quả kiểm tra",
+      checkSignalsHeading: "Dấu hiệu do hệ thống kiểm tra",
       brands: "Thương hiệu được nhắc tới",
       aiHeading: "Nhận định của AI",
       summaryHeading: "Tóm tắt điều tra",
@@ -242,8 +242,10 @@ export const vi = {
     // The confirmed list: ui-pages §7, verified-indicators §6, wireframe design/pages §7.
     indicators: {
       heading: "Chỉ dấu đã xác minh",
-      intro: "Các chỉ dấu này làm lượt phân tích sau có cảnh báo “đã được đội vận hành xác minh”.",
-      empty: "Chưa có chỉ dấu nào được xác minh.",
+      intro:
+        "Chỉ dấu là tên miền, số điện thoại hoặc số tài khoản đã được xác nhận là lừa đảo. Khi một tin nhắn sau này chứa chúng, người dùng sẽ thấy cảnh báo “đã được đội vận hành xác minh”.",
+      empty:
+        "Chưa có chỉ dấu nào được xác minh. Chỉ dấu xuất hiện ở đây khi một hồ sơ được kết luận “Xác nhận lừa đảo”.",
       columnIndicator: "Chỉ dấu",
       columnType: "Loại",
       columnCase: "Từ hồ sơ",
@@ -273,6 +275,11 @@ export const vi = {
       failed: "Chưa đăng nhập được do lỗi kết nối. Hãy thử lại.",
       accountHint: "Tài khoản thử có trong hướng dẫn sử dụng.",
     },
+  },
+  // The pop-up notices (Toaster).
+  toast: {
+    region: "Thông báo",
+    close: "Đóng thông báo",
   },
   copyCode: {
     action: "Sao chép",

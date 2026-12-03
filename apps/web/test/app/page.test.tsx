@@ -37,8 +37,8 @@ describe("analysis page", () => {
   });
 
   // P5: nothing a user could have typed ever becomes a link.
-  it("P5: its only link is our own lookup page", () => {
+  it("P5: its only links are our own home and lookup pages", () => {
     const html = renderToStaticMarkup(<HomePage />);
-    expect([...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])).toEqual(["/tra-cuu"]);
+    expect([...html.matchAll(/href="([^"]*)"/g)].map((m) => m[1])).toEqual(["/", "/tra-cuu"]);
   });
 });

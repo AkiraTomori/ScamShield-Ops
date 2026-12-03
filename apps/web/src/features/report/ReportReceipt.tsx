@@ -2,7 +2,8 @@ import type { Ref } from "react";
 import { CodeWithCopy } from "../../components/CodeWithCopy";
 import { vi } from "../../copy/vi";
 
-const BOX = "flex flex-col gap-3 rounded-card border border-border p-4";
+const BOX =
+  "flex animate-fade-up flex-col gap-3 rounded-card border border-border bg-bg p-4 shadow-sm motion-reduce:animate-none";
 
 /** A new tab: leaving this page would lose the secret code. */
 function LookupLink() {

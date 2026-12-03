@@ -1,6 +1,7 @@
 import { listCases, type StaffSession } from "@scamshield/core";
 import { parseRuntimeDatabaseEnv, type CaseListQuery } from "@scamshield/shared";
 import { Suspense } from "react";
+import { OPS_MAIN } from "../../../components/ops-style";
 import { vi } from "../../../copy/vi";
 import { CaseFilters } from "../../../features/cases/CaseFilters";
 import { CaseList } from "../../../features/cases/CaseList";
@@ -29,7 +30,7 @@ export default async function OpsHomePage({
   const href = caseListHref(query);
   const session = await requireStaffPage(href);
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-col gap-4 px-4 py-6">
+    <main className={OPS_MAIN}>
       <h1 className="text-xl font-bold">{vi.ops.cases}</h1>
       {/* Remounted per query, so the fields show the filters of the address. */}
       <div key={href}>

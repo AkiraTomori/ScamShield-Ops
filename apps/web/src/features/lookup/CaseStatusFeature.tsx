@@ -68,7 +68,7 @@ export function CaseStatusFeature() {
         noValidate
         // Never GET: a submit before hydration must not put a code on the URL.
         method="post"
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-3 rounded-card border border-border bg-bg p-4 shadow-md sm:p-5"
         onSubmit={(event) => {
           event.preventDefault();
           if (!sending) void lookUp();

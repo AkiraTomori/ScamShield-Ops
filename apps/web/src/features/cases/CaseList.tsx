@@ -1,5 +1,9 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import type { CaseListPage, CaseListQuery } from "@scamshield/shared/ops";
+import { CARD } from "../../components/card-style";
+import { InboxIcon } from "../../components/Icon";
+import { PAGE_LINK, PAGE_LINK_OFF } from "../../components/ops-style";
 import { SeedBadge } from "../../components/SeedBadge";
 import { VerdictBadge } from "../../components/VerdictBadge";
 import { vi } from "../../copy/vi";
@@ -7,52 +11,71 @@ import { formatShortTime } from "../lookup/format-time";
 import { CaseRow } from "./CaseRow";
 import { caseHref, caseListHref, LIST_PATH, PARAM } from "./list-url";
 
-const CELL = "px-3 py-2";
+const CELL = "px-4 py-3";
 const LINK = "inline-flex min-h-11 items-center text-primary underline";
 
 function Pagination({ page, query }: { page: CaseListPage; query: CaseListQuery }) {
   const t = vi.ops.list;
   const link = (target: number, label: string) =>
     target >= 1 && target <= page.totalPages ? (
-      <Link href={caseListHref({ ...query, page: target })} className={LINK}>
+      <Link href={caseListHref({ ...query, page: target })} className={PAGE_LINK}>
         {label}
       </Link>
     ) : (
-      <span aria-disabled="true" className="inline-flex min-h-11 items-center text-text-muted">
+      <span aria-disabled="true" className={PAGE_LINK_OFF}>
         {label}
       </span>
     );
   return (
-    <nav aria-label={t.pagesLabel} className="flex items-center justify-end gap-4">
+    <nav aria-label={t.pagesLabel} className="flex items-center justify-end gap-3">
       {link(page.page - 1, t.previous)}
-      <span>{t.pageOf(page.page, page.totalPages)}</span>
+      <span className="text-sm text-text-muted">{t.pageOf(page.page, page.totalPages)}</span>
       {link(page.page + 1, t.next)}
     </nav>
+  );
+}
+
+/** Nothing to show: said inside a card, so the page does not look broken. */
+function EmptyBox({ children }: { children: ReactNode }) {
+  return (
+    <div
+      className={`${CARD} flex flex-col items-center gap-2 px-4 py-12 text-center text-text-muted`}
+    >
+      <span className="text-border-strong [&_svg]:size-10">
+        <InboxIcon />
+      </span>
+      {children}
+    </div>
   );
 }
 
 /** The queue as a table, or why there is nothing to show (ui-pages §5). */
 export function CaseList({ page, query }: { page: CaseListPage; query: CaseListQuery }) {
   const t = vi.ops.list;
-  if (!page.hasAnyCase) return <p>{t.empty}</p>;
+  if (!page.hasAnyCase)
+    return (
+      <EmptyBox>
+        <p>{t.empty}</p>
+      </EmptyBox>
+    );
   if (page.items.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-2">
+      <EmptyBox>
         <p>{t.noMatch}</p>
         {/* Every filter off, so this never leads back to the same empty view. */}
         <Link href={`${LIST_PATH}?${PARAM.status}=all`} className={LINK}>
           {t.clear}
         </Link>
-      </div>
+      </EmptyBox>
     );
   }
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       {/* The table scrolls, not the page, on a narrow window. */}
-      <div className="overflow-x-auto">
+      <div className={`${CARD} overflow-x-auto`}>
         <table className="w-full min-w-2xl text-left text-sm">
-          <thead>
-            <tr className="border-b border-border-strong">
+          <thead className="bg-surface-subtle text-text-muted">
+            <tr className="border-b border-border">
               {[
                 t.columnCode,
                 t.columnTime,
@@ -61,13 +84,13 @@ export function CaseList({ page, query }: { page: CaseListPage; query: CaseListQ
                 t.statusLabel,
                 t.columnRelated,
               ].map((heading) => (
-                <th key={heading} scope="col" className={CELL}>
+                <th key={heading} scope="col" className={`${CELL} font-semibold whitespace-nowrap`}>
                   {heading}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-border">
             {page.items.map((item) => (
               <CaseRow key={item.caseCode} href={caseHref(item.caseCode)}>
                 <th scope="row" className={`${CELL} whitespace-nowrap`}>
