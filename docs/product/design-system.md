@@ -13,7 +13,7 @@
 
 Dùng **Tailwind CSS** (owner chốt 20/11/2026). Token khai báo **một lần** dưới dạng CSS custom properties trong file CSS global và nối vào theme Tailwind, để class Tailwind và CSS thường dùng cùng giá trị; không khai báo bảng màu thứ hai trong file cấu hình. Cách nối cụ thể theo phiên bản Tailwind ghim lúc scaffold. Chỉ có giao diện sáng trong v1.
 
-**Bổ sung làm đẹp giao diện (03/12/2026, nhánh `feat/ui-polish`, *đề xuất, chờ owner xác nhận*).** Chỉ thêm token, không đổi giá trị token có sẵn; không thêm thư viện. Tương phản tính theo công thức WCAG 2.x ngày 03/12:
+**Bổ sung làm đẹp giao diện (03/12/2026, nhánh `feat/ui-polish`, đã merge và deploy 03/12).** Chỉ thêm token, không đổi giá trị token có sẵn; không thêm thư viện. Tương phản tính theo công thức WCAG 2.x ngày 03/12:
 
 | Token | Giá trị | Dùng cho | Tương phản |
 |---|---|---|---|

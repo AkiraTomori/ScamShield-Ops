@@ -301,7 +301,7 @@ T-060. **Chờ owner xác nhận** các chỗ khác hoặc thêm so với bản 
 
 ## 12. Ghi chú giao diện (03/12/2026)
 
-Nhánh `feat/ui-polish`, **chờ owner xác nhận**; đổi cách trình bày, thêm một thư viện (`sonner`) và đổi hai nhãn (xem dưới); không đổi hành vi hay API:
+Nhánh `feat/ui-polish`, đã merge vào `main` (PR #59 và các commit sau) và đã deploy (03/12); owner đã xem và chọn từng phương án ở đây; đổi cách trình bày, thêm một thư viện (`sonner`) và đổi hai nhãn (xem dưới); không đổi hành vi hay API:
 
 - **Header FraudOps (§5):** thanh ngang dính trên cùng, **cùng màu nền trang** (`bg-page`, mờ nhẹ), logo, hai mục điều hướng, tên nhân viên, một vạch ngăn và nút đăng xuất. Nút đăng xuất (biến thể `quiet`, có biểu tượng) cùng cỡ 44px và màu chữ xám như các mục điều hướng, rê chuột thì nền sáng lên; bản đầu dùng nút viền như nút phụ nên to và lạc kiểu (owner nhận xét 03/12). Lỗi đăng xuất hiện bằng pop-up (xem Toaster bên dưới). Mục đang xem có `aria-current="page"`, nền `primary-subtle` và gạch chân trượt ra; rê chuột đổi nền. Bản đầu dùng thanh bên tối, owner nhận xét tách làm hai nửa nên đã bỏ.
 - **Bề rộng:** mọi trang FraudOps dùng một khung `OPS_MAIN` (`max-w-7xl`), thay cho 5xl/6xl cũ, nên không còn khoảng trống hai bên.
