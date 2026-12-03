@@ -1,5 +1,6 @@
 import { vi } from "../copy/vi";
 import { LogoMark } from "./Logo";
+import { PUBLIC_FRAME } from "./public-style";
 
 /**
  * Header of the public pages. Both links are full loads, not client navigation: the browser then
@@ -8,7 +9,7 @@ import { LogoMark } from "./Logo";
 export function PublicHeader({ current }: { current: "home" | "lookup" }) {
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-bg/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-2 px-4 py-2">
+      <div className={`${PUBLIC_FRAME} flex items-center justify-between gap-2 py-2`}>
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load, as for the link to /tra-cuu */}
         <a
           href="/"

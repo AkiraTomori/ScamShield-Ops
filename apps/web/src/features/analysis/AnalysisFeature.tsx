@@ -3,7 +3,14 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { Button } from "../../components/Button";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
+import { EmptyAnswer } from "../../components/EmptyAnswer";
 import { ErrorState } from "../../components/ErrorState";
+import { SearchIcon } from "../../components/Icon";
+import {
+  PUBLIC_ANSWER_COLUMN,
+  PUBLIC_FORM_COLUMN,
+  PUBLIC_GRID,
+} from "../../components/public-style";
 import { Skeleton } from "../../components/Skeleton";
 import { vi } from "../../copy/vi";
 import { ReportPanel } from "../report/ReportPanel";
@@ -72,62 +79,76 @@ export function AnalysisFeature() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <InputPanel
-        content={content}
-        fieldError={state.status === "invalid" ? state.fieldError : undefined}
-        busy={busy}
-        locked={locked}
-        textareaRef={textareaRef}
-        submitRef={submitRef}
-        onChange={(next) => dispatch({ type: "edit", content: next })}
-        onSubmit={submit}
-      />
+    <div className={PUBLIC_GRID}>
+      <div className={PUBLIC_FORM_COLUMN}>
+        <InputPanel
+          content={content}
+          fieldError={state.status === "invalid" ? state.fieldError : undefined}
+          busy={busy}
+          locked={locked}
+          textareaRef={textareaRef}
+          submitRef={submitRef}
+          onChange={(next) => dispatch({ type: "edit", content: next })}
+          onSubmit={submit}
+        />
+      </div>
 
-      {/* Always mounted: a live region that appears already filled is often not read. */}
-      <p aria-live="polite" className="sr-only">
-        {shown ? vi.verdict[shown.verdict].label : ""}
-      </p>
+      <div className={PUBLIC_ANSWER_COLUMN}>
+        {/* Always mounted: a live region that appears already filled is often not read. */}
+        <p aria-live="polite" className="sr-only">
+          {shown ? vi.verdict[shown.verdict].label : ""}
+        </p>
 
-      {state.status === "submitting" ? (
-        <div className="flex flex-col gap-2">
-          <Skeleton />
-          <div role="status">
-            {state.slow ? <p className="text-sm text-text-muted">{vi.analysis.slow}</p> : null}
+        {state.status === "submitting" ? (
+          <div className="flex flex-col gap-2">
+            <Skeleton />
+            <div role="status">
+              {state.slow ? <p className="text-sm text-text-muted">{vi.analysis.slow}</p> : null}
+            </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
 
-      {state.status === "failed" ? (
-        <ErrorState message={vi.analysis.failed} onRetry={retry} />
-      ) : null}
+        {state.status === "failed" ? (
+          <ErrorState message={vi.analysis.failed} onRetry={retry} />
+        ) : null}
 
-      {state.status === "rateLimited" ? <ErrorState message={state.message} /> : null}
+        {state.status === "rateLimited" ? <ErrorState message={state.message} /> : null}
 
-      <div ref={resultRef}>
-        {shown ? (
-          <ResultView
-            result={shown}
-            onRetry={locked ? undefined : retry}
-            actions={
-              <ReportPanel
-                key={shown.analysisId}
-                analysisId={shown.analysisId}
-                onSending={() => dispatch({ type: "reportStarted" })}
-                onSettled={(secretShown) => dispatch({ type: "reportSettled", secretShown })}
-                another={
-                  <Button
-                    variant="ghost"
-                    disabled={sending}
-                    onClick={() => (state.status === "reported" ? setConfirming(true) : another())}
-                  >
-                    {vi.analysis.another}
-                  </Button>
-                }
-              />
-            }
+        {state.status === "editing" || state.status === "invalid" ? (
+          <EmptyAnswer
+            icon={<SearchIcon />}
+            title={vi.analysis.emptyTitle}
+            hint={vi.analysis.emptyHint}
           />
         ) : null}
+        {/* Empty until there is a result: then it takes no space, so no gap under the empty card. */}
+        <div ref={resultRef} className="empty:hidden">
+          {shown ? (
+            <ResultView
+              result={shown}
+              onRetry={locked ? undefined : retry}
+              actions={
+                <ReportPanel
+                  key={shown.analysisId}
+                  analysisId={shown.analysisId}
+                  onSending={() => dispatch({ type: "reportStarted" })}
+                  onSettled={(secretShown) => dispatch({ type: "reportSettled", secretShown })}
+                  another={
+                    <Button
+                      variant="ghost"
+                      disabled={sending}
+                      onClick={() =>
+                        state.status === "reported" ? setConfirming(true) : another()
+                      }
+                    >
+                      {vi.analysis.another}
+                    </Button>
+                  }
+                />
+              }
+            />
+          ) : null}
+        </div>
       </div>
 
       {confirming ? (

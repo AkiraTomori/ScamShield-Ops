@@ -9,7 +9,14 @@ import {
   type CaseStatusResponse,
 } from "@scamshield/shared/report";
 import { Button } from "../../components/Button";
+import { EmptyAnswer } from "../../components/EmptyAnswer";
 import { ErrorState } from "../../components/ErrorState";
+import { InboxIcon } from "../../components/Icon";
+import {
+  PUBLIC_ANSWER_COLUMN,
+  PUBLIC_FORM_COLUMN,
+  PUBLIC_GRID,
+} from "../../components/public-style";
 import { TextInput } from "../../components/TextInput";
 import { vi } from "../../copy/vi";
 import { StatusResult } from "./StatusResult";
@@ -63,12 +70,12 @@ export function CaseStatusFeature() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className={PUBLIC_GRID}>
       <form
         noValidate
         // Never GET: a submit before hydration must not put a code on the URL.
         method="post"
-        className="flex flex-col gap-3 rounded-card border border-border bg-bg p-4 shadow-md sm:p-5"
+        className={`${PUBLIC_FORM_COLUMN} gap-3 rounded-card border border-border bg-bg p-4 shadow-md sm:p-5`}
         onSubmit={(event) => {
           event.preventDefault();
           if (!sending) void lookUp();
@@ -103,10 +110,17 @@ export function CaseStatusFeature() {
       </form>
 
       {/* Always mounted: a live region that appears already filled is often not read. */}
-      <div aria-live="polite">
+      <div aria-live="polite" className={PUBLIC_ANSWER_COLUMN}>
         {view.step === "found" ? <StatusResult result={view.result} /> : null}
+        {view.step === "error" ? <ErrorState message={view.message} /> : null}
+        {view.step === "idle" ? (
+          <EmptyAnswer
+            icon={<InboxIcon />}
+            title={vi.caseStatus.emptyTitle}
+            hint={vi.caseStatus.emptyHint}
+          />
+        ) : null}
       </div>
-      {view.step === "error" ? <ErrorState message={view.message} /> : null}
     </div>
   );
 }

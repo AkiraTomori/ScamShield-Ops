@@ -66,7 +66,7 @@ Hiệu ứng khai báo ở `@theme`: `animate-fade-up` (kết quả, thẻ, hộ
 | `--text-lg` | 20 / 28 | Tiêu đề khối |
 | `--text-xl` | 24 / 32 | Nhãn verdict, tiêu đề trang |
 
-**Khoảng cách:** thang 4px (`--spacing` = 4px; class `p-1` = 4px … `p-8` = 32px). **Bo góc:** 6px cho ô nhập/nút (`rounded-control`), 10px cho thẻ (`rounded-card`). **Điểm ngắt:** < 640px một cột (ScamShield); ≥ 1024px hai cột cho chi tiết hồ sơ FraudOps. ScamShield phải dùng được ở 360px không cuộn ngang.
+**Khoảng cách:** thang 4px (`--spacing` = 4px; class `p-1` = 4px … `p-8` = 32px). **Bo góc:** 6px cho ô nhập/nút (`rounded-control`), 10px cho thẻ (`rounded-card`). **Điểm ngắt:** < 1024px một cột (ScamShield); ≥ 1024px ScamShield (`/` và `/tra-cuu`) chia hai cột bằng nhau, thẳng hàng đầu và cuối, trong khung `max-w-7xl` như FraudOps (`PUBLIC_FRAME`, `PUBLIC_GRID` ở `components/public-style.ts`); ≥ 1024px cũng hai cột cho chi tiết hồ sơ FraudOps. ScamShield phải dùng được ở 360px không cuộn ngang.
 
 ## 3. Câu chữ chuẩn
 

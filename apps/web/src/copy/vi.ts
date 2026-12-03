@@ -67,6 +67,10 @@ export const vi = {
     slow: "Vẫn đang phân tích, thường mất dưới 10 giây",
     failed: "Chưa kiểm tra được do lỗi kết nối. Nội dung của bạn vẫn còn, hãy thử lại.",
     another: "Kiểm tra tin khác",
+    // Wide screens only, before there is a result.
+    emptyTitle: "Kết quả sẽ hiện ở đây",
+    emptyHint:
+      "Dán tin nhắn vào ô bên trái rồi bấm Kiểm tra. Bạn sẽ thấy kết luận, dấu hiệu phát hiện và việc nên làm.",
   },
   // The result block: design-system §3 and the wireframe in design/pages §2.2.
   result: {
@@ -299,6 +303,9 @@ export const vi = {
     failed: "Chưa tra cứu được do lỗi kết nối. Hãy thử lại.",
     caseTitle: (code: string) => `Hồ sơ ${code}`,
     updatedAt: (time: string) => `Cập nhật: ${time}`,
+    // Wide screens only, before an answer.
+    emptyTitle: "Trạng thái hồ sơ sẽ hiện ở đây",
+    emptyHint: "Nhập mã hồ sơ và mã bí mật ở bên trái để xem hồ sơ đang ở bước nào.",
   },
   // Labels verbatim from SO-04-AC04; design-system §3.
   publicStatus: {
