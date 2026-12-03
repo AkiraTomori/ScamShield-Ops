@@ -206,4 +206,4 @@ Biểu tượng là SVG tự vẽ, không dùng thư viện icon. Không dùng l
 | Người viết code, agent | [`AGENTS.md`](AGENTS.md), rồi [`docs/spec/ScamShield-v1.md`](docs/spec/ScamShield-v1.md) |
 | Muốn xem hết | [`docs/README.md`](docs/README.md) |
 
-*Kết quả mang tính tham khảo. Hãy xác minh qua kênh chính thức của tổ chức trước khi chuyển tiền hoặc cung cấp thông tin.*
+*Kết quả chỉ để tham khảo và có thể chưa đầy đủ. Nếu tin yêu cầu chuyển tiền hay thông tin cá nhân, hãy tự liên hệ tổ chức qua hotline hoặc ứng dụng chính thức.*

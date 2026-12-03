@@ -89,4 +89,4 @@ Roadmap: OCR ảnh chụp màn hình, chia sẻ chỉ dấu giữa các tổ ch�
 
 ---
 
-*Kết quả mang tính tham khảo. Hãy xác minh qua kênh chính thức của tổ chức trước khi chuyển tiền hoặc cung cấp thông tin.*
+*Kết quả chỉ để tham khảo và có thể chưa đầy đủ. Nếu tin yêu cầu chuyển tiền hay thông tin cá nhân, hãy tự liên hệ tổ chức qua hotline hoặc ứng dụng chính thức.*

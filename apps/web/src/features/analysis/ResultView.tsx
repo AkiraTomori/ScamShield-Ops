@@ -2,7 +2,6 @@ import { useId, type ReactNode } from "react";
 import type { AnalysisResult } from "@scamshield/shared/analysis";
 import { Button } from "../../components/Button";
 import { CARD, CARD_PADDING } from "../../components/card-style";
-import { Disclaimer } from "../../components/Disclaimer";
 import { IndicatorCard } from "../../components/IndicatorCard";
 import { RedactionNotice } from "../../components/RedactionNotice";
 import { SignalList } from "../../components/SignalList";
@@ -105,7 +104,6 @@ export function ResultView({
       </Section>
 
       {actions}
-      <Disclaimer />
     </div>
   );
 }

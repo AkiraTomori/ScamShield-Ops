@@ -216,7 +216,7 @@ Owner chốt Q-01…Q-10 ngày **20/11/2026**, danh sách Q-10 và Q-11 ngày **
 | Dữ liệu cá nhân | Che theo SO-01-AC03 trước khi lưu và gửi LLM; không lưu IP thô quá thời gian cần cho rate limit |
 | Ngôn ngữ UI | Tiếng Việt |
 | Thiết bị | ScamShield dùng tốt trên điện thoại (màn hình ≥ 360px); FraudOps tối ưu cho máy tính |
-| Disclaimer | ScamShield luôn hiện: "Kết quả mang tính tham khảo. Hãy xác minh qua kênh chính thức của tổ chức trước khi chuyển tiền hoặc cung cấp thông tin." |
+| Disclaimer | ScamShield luôn hiện: "Kết quả chỉ để tham khảo và có thể chưa đầy đủ. Nếu tin yêu cầu chuyển tiền hay thông tin cá nhân, hãy tự liên hệ tổ chức qua hotline hoặc ứng dụng chính thức." |
 | Thương hiệu | Giao diện sản phẩm không dùng logo, màu nhận diện của MoMo hay tổ chức khác; tên thương hiệu chỉ xuất hiện như nội dung được phân tích |
 
 ## 10. Ảnh hưởng tới dữ liệu và API (mức đặc tả)

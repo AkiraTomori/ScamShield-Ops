@@ -95,7 +95,7 @@ Mỗi lần đổi mã, hợp đồng, quyết định hoặc trạng thái slic
 
 ## Trạng thái
 
-Cập nhật 03/12/2026 (làm đẹp giao diện, thêm `sonner` và chữ dễ đọc hơn, trên nhánh `feat/ui-polish`, chưa commit, chưa deploy: [fraudops §12](./design/fraudops.md#12-ghi-chú-giao-diện-03122026); trước đó 30/11: S10: T-100, T-101 xong ở local, held-out chạy một lần 30/11, T-102 đang làm; S3 đã merge vào `main`, PR #46; runner eval dev đã merge, PR #47; S4 T-040…T-042 đã merge, PR #48; S5 đã merge, PR #50; S6 T-060…T-063 đã merge, PR #51; T-070 đã merge, PR #52; T-082, T-080, T-081 đã merge, PR #53; T-090, T-092 đã merge, PR #54; T-093 xong 29/11, đã merge, PR #55). **Đã deploy 29/11** lên https://scam-shield-ops.vercel.app/ (commit `d7285ee`); phạm vi đã kiểm trên bản deploy ở [setup §6.5](./runbook/setup-and-bringup.md#65-kết-quả-kiểm-bản-deploy-29112026).
+Cập nhật 03/12/2026 (bỏ disclaimer lặp dưới kết quả, làm đẹp nút tra cứu sau khi gửi báo cáo, rút gọn AGENTS.md; làm đẹp giao diện, thêm `sonner` và chữ dễ đọc hơn, trên nhánh `feat/ui-polish`, chưa commit, chưa deploy: [fraudops §12](./design/fraudops.md#12-ghi-chú-giao-diện-03122026); trước đó 30/11: S10: T-100, T-101 xong ở local, held-out chạy một lần 30/11, T-102 đang làm; S3 đã merge vào `main`, PR #46; runner eval dev đã merge, PR #47; S4 T-040…T-042 đã merge, PR #48; S5 đã merge, PR #50; S6 T-060…T-063 đã merge, PR #51; T-070 đã merge, PR #52; T-082, T-080, T-081 đã merge, PR #53; T-090, T-092 đã merge, PR #54; T-093 xong 29/11, đã merge, PR #55). **Đã deploy 29/11** lên https://scam-shield-ops.vercel.app/ (commit `d7285ee`); phạm vi đã kiểm trên bản deploy ở [setup §6.5](./runbook/setup-and-bringup.md#65-kết-quả-kiểm-bản-deploy-29112026).
 
 | Phần | Trạng thái |
 |---|---|

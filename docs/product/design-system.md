@@ -74,7 +74,7 @@ Câu ghi "nguyên văn spec" phải dùng đúng từng chữ. Toàn hệ thốn
 
 | Khái niệm | Câu chữ | Nguồn |
 |---|---|---|
-| Disclaimer | "Kết quả mang tính tham khảo. Hãy xác minh qua kênh chính thức của tổ chức trước khi chuyển tiền hoặc cung cấp thông tin." | Nguyên văn spec §9 |
+| Disclaimer | "Kết quả chỉ để tham khảo và có thể chưa đầy đủ. Nếu tin yêu cầu chuyển tiền hay thông tin cá nhân, hãy tự liên hệ tổ chức qua hotline hoặc ứng dụng chính thức." | Nguyên văn spec §9 |
 | `high_risk` | **Nguy cơ cao** · "Tin nhắn có nhiều dấu hiệu lừa đảo. Đừng bấm đường dẫn, đừng chuyển tiền hay cung cấp mã OTP." | Nhãn: spec §3 |
 | `suspicious` | **Đáng ngờ** · "Tin nhắn có dấu hiệu bất thường. Hãy xác minh qua kênh chính thức trước khi làm theo." | Nhãn: spec §3 |
 | `no_signal` | **Chưa phát hiện dấu hiệu lừa đảo** · "Hệ thống chưa thấy dấu hiệu lừa đảo, nhưng điều này không đảm bảo tin nhắn là thật. Hãy tự kiểm tra qua kênh chính thức." | Spec §3, SO-03-AC03 |
@@ -177,7 +177,7 @@ Tự viết bằng React + Tailwind, không dùng bộ component ngoài (thêm b
 | `IndicatorCard` | Chỉ dấu + danh sách phép kiểm + `CheckStatus` | URL là văn bản thuần, `overflow-wrap: anywhere` (class `wrap-anywhere`; chỉ ngắt giữa từ khi chuỗi không vừa dòng, không như `break-all`), không có `href` (P5) |
 | `CheckStatus` | Cảnh báo / Không phát hiện vấn đề / Không tra được | Biểu tượng + chữ |
 | `RedactionNotice` | Thông báo đã che dữ liệu | — |
-| `Disclaimer` | Câu §3, dùng ở footer và dưới kết quả | — |
+| `Disclaimer` | Câu §3, chỉ dùng ở footer (không lặp dưới kết quả, 03/12) | — |
 | `CodeWithCopy` | Mã hồ sơ / mã bí mật + nút sao chép | Thông báo "Đã sao chép" qua `aria-live` |
 | `StatusBadge` | Trạng thái case | — |
 | `SeedBadge` | "Dữ liệu mẫu" | — |

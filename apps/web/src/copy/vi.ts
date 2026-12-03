@@ -21,7 +21,7 @@ export const vi = {
   tagline: "Kiểm tra tin nhắn đáng ngờ trước khi bạn chuyển tiền hoặc đưa thông tin.",
   // Verbatim from spec §9; covered by a string-comparison test.
   disclaimer:
-    "Kết quả mang tính tham khảo. Hãy xác minh qua kênh chính thức của tổ chức trước khi chuyển tiền hoặc cung cấp thông tin.",
+    "Kết quả chỉ để tham khảo và có thể chưa đầy đủ. Nếu tin yêu cầu chuyển tiền hay thông tin cá nhân, hãy tự liên hệ tổ chức qua hotline hoặc ứng dụng chính thức.",
   verdict: {
     high_risk: {
       label: "Nguy cơ cao",
@@ -110,7 +110,7 @@ export const vi = {
     secretCode: "Mã bí mật",
     keepCodes: "Lưu lại cả hai mã để tra cứu. Mã bí mật sẽ không hiển thị lại.",
     lookupLink: "Tra cứu trạng thái",
-    newTab: "(mở tab mới)",
+    newTab: "Mở ở tab mới, để bạn không mất mã trên trang này",
     alreadySent: "Báo cáo này đã được gửi trước đó",
     useSavedSecret: "Dùng mã bí mật bạn đã lưu để tra cứu.",
     secretLost: "Nếu bạn chưa kịp lưu mã bí mật, đội vận hành vẫn nhận được báo cáo này.",

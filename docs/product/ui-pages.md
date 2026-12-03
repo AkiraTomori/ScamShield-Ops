@@ -55,7 +55,7 @@ Thứ tự từ trên xuống (đọc được trên 360px, một cột):
 5. **Chỉ dấu đã trích:** URL/tên miền, SĐT, số tài khoản. Mỗi chỉ dấu liệt kê từng phép kiểm với trạng thái *Cảnh báo* / *Không phát hiện vấn đề* / *Không tra được*. *Không tra được* **không** được trình bày như đạt (SO-02-AC02, AC03). URL hiển thị dạng văn bản thuần, **không** là link bấm được, có thể ngắt dòng (P5).
 6. **Nên làm gì:** 2–4 khuyến nghị cụ thể (SO-03-AC04). Đây là câu mẫu do code chọn (contracts A-01), **không** gắn nhãn *AI nhận định*.
 7. Hai hành động: **"Gửi báo cáo cho đội vận hành"** và "Kiểm tra tin khác" (xoá kết quả, giữ ô trống).
-8. Disclaimer (đã có ở footer; lặp lại ngay dưới kết quả).
+8. Disclaimer chỉ nằm ở footer (luôn hiện ở mọi trạng thái); **không** lặp lại dưới kết quả (owner chốt 03/12).
 
 Không có tín hiệu nào thì mục 4 ghi "Chưa phát hiện tín hiệu nào"; không có chỉ dấu thì mục 5 ghi "Không tìm thấy đường dẫn, số điện thoại hay số tài khoản" (SO-02-AC04).
 

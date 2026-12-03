@@ -34,7 +34,6 @@ describe("result block", () => {
       vi.result.signalsHeading,
       vi.result.indicatorsHeading,
       vi.result.recommendationsHeading,
-      vi.disclaimer,
     ];
     // Only the explanation may be missing.
     const expected = headings.filter(
@@ -44,7 +43,8 @@ describe("result block", () => {
     expect(found).not.toContain(-1);
     expect(found).toEqual([...found].sort((a, b) => a - b));
     expect(html).toContain(`>${vi.verdict[result.verdict].label}</h2>`);
-    expect(html).toContain(vi.disclaimer);
+    // The disclaimer lives only in the page footer, never repeated under the result.
+    expect(html).not.toContain(vi.disclaimer);
   });
 
   it.each(cases)("SO-05-AC03: %s marks the AI text and never the advice", (_, result) => {

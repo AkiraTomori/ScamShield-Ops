@@ -1,5 +1,6 @@
 import type { Ref } from "react";
 import { CodeWithCopy } from "../../components/CodeWithCopy";
+import { ExternalLinkIcon, SearchIcon } from "../../components/Icon";
 import { vi } from "../../copy/vi";
 
 const BOX =
@@ -12,9 +13,14 @@ function LookupLink() {
       href="/tra-cuu"
       target="_blank"
       rel="noopener"
-      className="inline-flex min-h-11 items-center font-semibold text-primary underline"
+      className="group flex min-h-11 items-center gap-3 rounded-control border border-primary/30 bg-primary-subtle px-4 py-3 font-semibold text-primary transition duration-150 hover:border-primary hover:bg-primary/10 motion-reduce:transition-none"
     >
-      {vi.report.lookupLink} {vi.report.newTab}
+      <SearchIcon />
+      <span className="flex flex-1 flex-col">
+        <span>{vi.report.lookupLink}</span>
+        <span className="text-sm font-normal text-text-muted">{vi.report.newTab}</span>
+      </span>
+      <ExternalLinkIcon />
     </a>
   );
 }
