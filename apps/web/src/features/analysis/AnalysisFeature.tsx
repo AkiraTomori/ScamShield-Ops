@@ -15,7 +15,7 @@ import { Skeleton } from "../../components/Skeleton";
 import { vi } from "../../copy/vi";
 import { ReportPanel } from "../report/ReportPanel";
 import { InputPanel } from "./InputPanel";
-import { ResultView } from "./ResultView";
+import { ResultAdvice, ResultAnalysis } from "./ResultView";
 import { analysisReducer, initialState, leavingLosesCodes } from "./state";
 import { submitAnalysis } from "./submit-analysis";
 
@@ -78,8 +78,9 @@ export function AnalysisFeature() {
     submit();
   };
 
+  // Wide: row 1 the form, row 2 the advice under it, row 3 takes the rest; the answer spans all three.
   return (
-    <div className={PUBLIC_GRID}>
+    <div className={`${PUBLIC_GRID} lg:grid-rows-[auto_auto_1fr]`}>
       <div className={PUBLIC_FORM_COLUMN}>
         <InputPanel
           content={content}
@@ -93,7 +94,7 @@ export function AnalysisFeature() {
         />
       </div>
 
-      <div className={PUBLIC_ANSWER_COLUMN}>
+      <div className={`${PUBLIC_ANSWER_COLUMN} lg:row-span-3`}>
         {/* Always mounted: a live region that appears already filled is often not read. */}
         <p aria-live="polite" className="sr-only">
           {shown ? vi.verdict[shown.verdict].label : ""}
@@ -123,33 +124,34 @@ export function AnalysisFeature() {
         ) : null}
         {/* Empty until there is a result: then it takes no space, so no gap under the empty card. */}
         <div ref={resultRef} className="empty:hidden">
-          {shown ? (
-            <ResultView
-              result={shown}
-              onRetry={locked ? undefined : retry}
-              actions={
-                <ReportPanel
-                  key={shown.analysisId}
-                  analysisId={shown.analysisId}
-                  onSending={() => dispatch({ type: "reportStarted" })}
-                  onSettled={(secretShown) => dispatch({ type: "reportSettled", secretShown })}
-                  another={
-                    <Button
-                      variant="ghost"
-                      disabled={sending}
-                      onClick={() =>
-                        state.status === "reported" ? setConfirming(true) : another()
-                      }
-                    >
-                      {vi.analysis.another}
-                    </Button>
-                  }
-                />
-              }
-            />
-          ) : null}
+          {shown ? <ResultAnalysis result={shown} onRetry={locked ? undefined : retry} /> : null}
         </div>
       </div>
+
+      {shown ? (
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-1 lg:row-start-2 lg:mt-4">
+          <ResultAdvice
+            result={shown}
+            actions={
+              <ReportPanel
+                key={shown.analysisId}
+                analysisId={shown.analysisId}
+                onSending={() => dispatch({ type: "reportStarted" })}
+                onSettled={(secretShown) => dispatch({ type: "reportSettled", secretShown })}
+                another={
+                  <Button
+                    variant="ghost"
+                    disabled={sending}
+                    onClick={() => (state.status === "reported" ? setConfirming(true) : another())}
+                  >
+                    {vi.analysis.another}
+                  </Button>
+                }
+              />
+            }
+          />
+        </div>
+      ) : null}
 
       {confirming ? (
         <ConfirmDialog

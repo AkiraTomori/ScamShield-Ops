@@ -38,14 +38,16 @@ function Section({
   );
 }
 
-/** The result block, in the order of ui-pages §2.3. What to show is decided by `toViewModel`. */
-export function ResultView({
+/**
+ * The result block, in the order of ui-pages §2.3: verdict, why, signals, indicators. What to show
+ * is decided by `toViewModel`. The advice and the actions are `ResultAdvice`, so a wide page can put
+ * them beside the form (scamshield-ui §6).
+ */
+export function ResultAnalysis({
   result,
-  actions,
   onRetry,
 }: {
   result: AnalysisResult;
-  actions: ReactNode;
   /** Unset: this result may not be replaced, so no retry button. */
   onRetry?: () => void;
 }) {
@@ -93,7 +95,16 @@ export function ResultView({
           <p className="text-text-muted">{vi.result.noIndicators}</p>
         )}
       </Section>
+    </div>
+  );
+}
 
+/** What to do, then the report and "check another" actions (ui-pages §2.3, items 6 and 7). */
+export function ResultAdvice({ result, actions }: { result: AnalysisResult; actions: ReactNode }) {
+  const view = toViewModel(result);
+
+  return (
+    <div className="flex flex-col gap-4">
       {/* Fixed advice chosen by code, so no AI badge (SO-05-AC03). */}
       <Section heading={vi.result.recommendationsHeading}>
         <ol className="flex list-decimal flex-col gap-2 pl-6 marker:font-bold marker:text-primary">
@@ -104,6 +115,24 @@ export function ResultView({
       </Section>
 
       {actions}
+    </div>
+  );
+}
+
+/** All of it, one under the other: the order of ui-pages §2.3, and what the tests read. */
+export function ResultView({
+  result,
+  actions,
+  onRetry,
+}: {
+  result: AnalysisResult;
+  actions: ReactNode;
+  onRetry?: () => void;
+}) {
+  return (
+    <div className="flex flex-col gap-4">
+      <ResultAnalysis result={result} onRetry={onRetry} />
+      <ResultAdvice result={result} actions={actions} />
     </div>
   );
 }

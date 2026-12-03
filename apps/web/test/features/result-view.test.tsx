@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import type { AnalysisResult } from "@scamshield/shared";
 import { vi } from "../../src/copy/vi";
 import { FIXTURES } from "../../src/features/analysis/fixtures";
-import { ResultView } from "../../src/features/analysis/ResultView";
+import { ResultAdvice, ResultAnalysis, ResultView } from "../../src/features/analysis/ResultView";
 
 // U-06: static markup over every fixture, for invariants only.
 const render = (result: AnalysisResult) =>
@@ -103,5 +103,14 @@ describe("result block", () => {
     const retry =
       result.verdict === "inconclusive" && result.inconclusiveReason !== "insufficient_evidence";
     expect(render(result).includes(`>${vi.retry}</button>`)).toBe(retry);
+  });
+  it.each(cases)("%s: the wide page can split the advice from the analysis", (_, result) => {
+    const analysis = renderToStaticMarkup(<ResultAnalysis result={result} />);
+    const advice = renderToStaticMarkup(<ResultAdvice result={result} actions={<b>ACTIONS</b>} />);
+    expect(analysis).toContain(`>${vi.result.signalsHeading}<`);
+    expect(analysis).not.toContain(vi.result.recommendationsHeading);
+    expect(advice).toContain(`>${vi.result.recommendationsHeading}<`);
+    expect(advice).toContain("ACTIONS");
+    expect(advice).not.toContain(vi.result.signalsHeading);
   });
 });

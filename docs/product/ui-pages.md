@@ -16,7 +16,7 @@
 | `/ops/chi-dau` | Chỉ dấu đã xác minh (SO-08, P1) | Nhân viên | Có | Máy tính |
 
 **Khung chung:**
-- **ScamShield:** khung rộng bằng FraudOps (`max-w-7xl`); từ 1024px chia hai cột bằng nhau: form bên trái, kết quả bên phải (trước khi có kết quả, cột phải là thẻ trống "Kết quả sẽ hiện ở đây"; ẩn dưới 1024px), dưới 1024px xếp một cột như cũ (owner yêu cầu 03/12). Header chỉ có tên sản phẩm và link "Tra cứu báo cáo". Footer luôn có disclaimer (spec §9) ở mọi trạng thái, kể cả lỗi. Không có link sang FraudOps trên trang người dùng; giám khảo vào FraudOps qua link trong hướng dẫn 1 trang.
+- **ScamShield:** khung rộng bằng FraudOps (`max-w-7xl`); từ 1024px chia hai cột bằng nhau: form bên trái, kết quả bên phải (khi có kết quả, "Nên làm gì" và các nút hành động nằm dưới form ở cột trái, cột phải giữ phần phân tích; trước khi có kết quả, cột phải là thẻ trống "Kết quả sẽ hiện ở đây"; ẩn dưới 1024px), dưới 1024px xếp một cột như cũ (owner yêu cầu 03/12). Header chỉ có tên sản phẩm và link "Tra cứu báo cáo". Footer luôn có disclaimer (spec §9) ở mọi trạng thái, kể cả lỗi. Không có link sang FraudOps trên trang người dùng; giám khảo vào FraudOps qua link trong hướng dẫn 1 trang.
 - **FraudOps:** header có tên "FraudOps", điều hướng (Hồ sơ, Chỉ dấu đã xác minh), tên tài khoản đang đăng nhập, nút Đăng xuất.
 - **Không có** nút, menu hay liên kết nào để khoá tài khoản, chặn giao dịch hay liên hệ bên thứ ba (P1, SO-06-AC06).
 
