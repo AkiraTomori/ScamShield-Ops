@@ -131,7 +131,7 @@ describe("case detail", () => {
       "Ghi chú",
       "Nguy cơ cao",
       "Mạo danh thương hiệu, Lừa lấy OTP",
-      "Tên miền đánh lừa + đòi thông tin hoặc tiền",
+      "Tên miền giả mạo, kèm đòi thông tin hoặc tiền",
       "Tuổi tên miền",
       vi.signalType.brand_domain_mismatch,
       "Đã che mã OTP",
@@ -279,7 +279,8 @@ describe("case detail", () => {
   function relatedBlock(html: string) {
     const sections = html.split("<section").slice(1);
     expect(sections).toHaveLength(4);
-    return sections[2]!;
+    // Evidence, AI, decision, then the related cases: a reference below the two columns.
+    return sections[3]!;
   }
 
   it("SO-07-AC01: counts the related cases and links to each", () => {

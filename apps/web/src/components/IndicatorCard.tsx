@@ -6,12 +6,12 @@ type Item = { name: string; status: Status; detail: string | null };
 /** P5: the value came from the message. It is text, never a link, and wraps anywhere. */
 export function IndicatorCard({ value, checks }: { value: string; checks: Item[] }) {
   return (
-    <div className="rounded-card border border-border p-3">
-      <p className="font-mono wrap-anywhere">{value}</p>
+    <div className="overflow-hidden rounded-card border border-border bg-bg shadow-xs">
+      <p className="bg-surface-subtle px-3 py-2 font-mono font-semibold wrap-anywhere">{value}</p>
       {checks.length > 0 ? (
-        <ul className="mt-2 flex flex-col gap-2">
+        <ul className="flex flex-col divide-y divide-border">
           {checks.map((check, index) => (
-            <li key={index} className="text-sm">
+            <li key={index} className="px-3 py-2 text-sm">
               <p>{check.name}</p>
               <CheckStatus status={check.status} />
               {check.detail ? (

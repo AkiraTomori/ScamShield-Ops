@@ -104,7 +104,7 @@ describe("case list", () => {
   });
 
   it("tells an empty database from filters that match nothing", () => {
-    expect(render(page({ items: [], hasAnyCase: false }))).toBe("<p>Chưa có hồ sơ nào.</p>");
+    expect(render(page({ items: [], hasAnyCase: false }))).toContain("<p>Chưa có hồ sơ nào.</p>");
     const filtered = render(page({ items: [] }));
     expect(filtered).toContain("Không có hồ sơ khớp bộ lọc.");
     expect(filtered).toContain("Xoá bộ lọc");

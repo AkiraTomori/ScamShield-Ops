@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { useId } from "react";
 import type { CaseDetail } from "@scamshield/shared";
+import { CARD, CARD_PADDING } from "../../components/card-style";
+import { ChevronRightIcon } from "../../components/Icon";
+import { CASE_LINK } from "../../components/ops-style";
 import { SeedBadge } from "../../components/SeedBadge";
 import { SourceBadge } from "../../components/SourceBadge";
 import { vi } from "../../copy/vi";
@@ -17,10 +20,7 @@ export function RelatedCasesPanel({ related }: { related: CaseDetail["relatedCas
   if (total === 0) return null;
 
   return (
-    <section
-      aria-labelledby={id}
-      className="flex min-w-0 flex-col gap-3 rounded-card border border-border p-4"
-    >
+    <section aria-labelledby={id} className={`${CARD} ${CARD_PADDING} flex min-w-0 flex-col gap-3`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={id} className="text-lg font-bold">
           {t.relatedHeading(total)}
@@ -28,17 +28,17 @@ export function RelatedCasesPanel({ related }: { related: CaseDetail["relatedCas
         <SourceBadge source="deterministic" />
       </div>
       {total > items.length ? <p className="text-sm">{t.relatedShown(items.length)}</p> : null}
-      <ul className="flex flex-col divide-y divide-border">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
-          <li key={item.caseCode} className="flex flex-col gap-1 py-2">
+          <li
+            key={item.caseCode}
+            className="flex min-w-0 flex-col gap-1 rounded-control border border-border bg-bg px-3 py-2"
+          >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               {/* No prefetch: each one would be a session lookup per row. */}
-              <Link
-                href={caseHref(item.caseCode)}
-                prefetch={false}
-                className="inline-flex min-h-11 items-center font-mono font-semibold text-primary underline"
-              >
+              <Link href={caseHref(item.caseCode)} prefetch={false} className={CASE_LINK}>
                 {item.caseCode}
+                <ChevronRightIcon />
               </Link>
               <span>
                 {item.decision

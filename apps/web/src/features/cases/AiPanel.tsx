@@ -15,7 +15,7 @@ export function AiPanel({ detail, view }: { detail: CaseDetail; view: ResultView
   return (
     <section
       aria-labelledby={id}
-      className="flex min-w-0 flex-col gap-4 rounded-card bg-source-ai-bg p-4"
+      className="flex min-w-0 flex-col gap-5 rounded-card border border-source-ai/20 bg-source-ai-bg p-4 shadow-sm sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id={id} className="text-lg font-bold">

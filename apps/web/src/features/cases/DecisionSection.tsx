@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { DecisionRecord } from "@scamshield/shared";
 import type { Decision } from "@scamshield/shared/enums";
 import { DECISION_ERROR_MESSAGE_VI, DecisionRequest } from "@scamshield/shared/ops";
+import { CARD, CARD_PADDING } from "../../components/card-style";
 import { ErrorState } from "../../components/ErrorState";
 import { TextArea } from "../../components/TextArea";
 import { vi } from "../../copy/vi";
@@ -99,10 +100,7 @@ export function DecisionSection({
   const taken = problem === "taken";
 
   return (
-    <section
-      aria-labelledby={id}
-      className="flex flex-col gap-3 rounded-card border border-border p-4"
-    >
+    <section aria-labelledby={id} className={`${CARD} ${CARD_PADDING} flex flex-1 flex-col gap-3`}>
       <h2 id={id} className="text-lg font-bold">
         {t.heading}
       </h2>

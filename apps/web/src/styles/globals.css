@@ -14,6 +14,11 @@
   --color-primary: #3538cd;
   --color-danger: #b42318;
 
+  /* Polish (03/12): page tint, and interaction states. */
+  --color-page: #f8f9fc;
+  --color-primary-hover: #282b9e;
+  --color-primary-subtle: #eef0ff;
+
   --color-verdict-high-risk: #b42318;
   --color-verdict-high-risk-bg: #fef3f2;
   --color-verdict-suspicious: #b54708;
@@ -42,6 +47,37 @@
 
   --radius-control: 6px;
   --radius-card: 10px;
+
+  --animate-fade-up: fade-up 0.4s ease-out both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
 }
 
 /* `inline`: the font variable is set by next/font in app/layout.tsx. */
@@ -50,13 +86,19 @@
   --font-mono: ui-monospace, monospace;
 }
 
+/* A wide gradient that `animate-shimmer` slides across a placeholder. */
+@utility bg-shimmer {
+  background-size: 200% 100%;
+}
+
 @layer base {
   :root {
     color-scheme: light;
   }
 
   body {
-    background: var(--color-bg);
+    background: var(--color-page);
+    -webkit-font-smoothing: antialiased;
     color: var(--color-text);
     font-size: var(--text-md);
     line-height: var(--text-md--line-height);
@@ -67,8 +109,18 @@
     outline-offset: 2px;
   }
 
+  ::selection {
+    background: var(--color-primary-subtle);
+  }
+
+  /* One place for every animation and transition: nothing moves for people who ask for less. */
   @media (prefers-reduced-motion: reduce) {
-    * {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
   }

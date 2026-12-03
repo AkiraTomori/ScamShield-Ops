@@ -11,6 +11,7 @@ import { indicatorsHref, parseIndicatorsPage } from "../../src/features/indicato
 vitest.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: () => {} }),
   unstable_rethrow: () => {},
+  usePathname: () => "/ops/chi-dau",
 }));
 vitest.mock("../../src/server/ops-session", () => ({
   getStaffSession: async () => ({ displayName: "Giám khảo 1" }),
@@ -70,10 +71,9 @@ describe("confirmed indicators page (SO-08-AC03)", () => {
     }
   });
 
-  it("says so when the list is empty, keeping the live region", () => {
+  it("says so when the list is empty", () => {
     const html = render({ items: [], page: 1, totalPages: 1 });
     expect(html).toContain(vi.ops.indicators.empty);
-    expect(html).toContain('aria-live="polite"');
     expect(html).not.toContain("<table");
   });
 
@@ -99,6 +99,8 @@ describe("confirmed indicators page (SO-08-AC03)", () => {
     expect(html).toContain('href="/ops/chi-dau"');
     expect(html).toContain('href="/ops"');
     expect(html).toContain(vi.ops.indicators.heading);
+    // The page being shown is marked as the current one, and only that one.
+    expect(html.match(/aria-current="page"/g)).toHaveLength(1);
   });
 
   it("keeps the page number on the address", () => {

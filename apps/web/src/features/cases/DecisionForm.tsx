@@ -79,14 +79,18 @@ export function DecisionForm({
         aria-describedby={choiceError ? "decision-choice-error" : undefined}
         className="flex flex-col gap-1"
       >
-        <legend className="font-semibold">{t.choiceLegend} *</legend>
+        <legend className="mb-1 font-semibold">{t.choiceLegend} *</legend>
         {Decision.options.map((option, index) => (
-          <label key={option} className="flex min-h-11 items-center gap-2">
+          <label
+            key={option}
+            className="flex min-h-11 cursor-pointer items-center gap-3 transition-colors duration-150 hover:text-primary has-checked:font-semibold"
+          >
             <input
               ref={index === 0 ? firstChoiceRef : undefined}
               // On the radio too: not every screen reader reads a fieldset's description.
               aria-describedby={choiceError ? "decision-choice-error" : undefined}
               type="radio"
+              className="size-5 accent-primary"
               name="decision"
               value={option}
               required
@@ -132,7 +136,7 @@ export function DecisionForm({
       {error ? <ErrorState message={error} /> : null}
 
       {/* Always pressable: pressing it early says what is missing (fraudops §5.4). */}
-      <div className="self-start">
+      <div className="flex flex-col">
         <Button type="submit" loading={sending} loadingLabel={t.submitting}>
           {t.submit}
         </Button>

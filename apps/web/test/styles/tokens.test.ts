@@ -29,6 +29,9 @@ const COLORS = {
   "source-check-bg": "#ecfdff",
   "source-ai": "#6941c6",
   "source-ai-bg": "#f4f3ff",
+  page: "#f8f9fc",
+  "primary-hover": "#282b9e",
+  "primary-subtle": "#eef0ff",
 };
 
 let build: (candidates: string[]) => string;

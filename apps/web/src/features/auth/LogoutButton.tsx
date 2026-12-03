@@ -2,11 +2,13 @@
 
 import { useState } from "react";
 import { Button } from "../../components/Button";
+import { LogoutIcon } from "../../components/Icon";
+import { toast } from "../../components/Toaster";
 import { vi } from "../../copy/vi";
 import { submitLogout } from "./submit-session";
 
 export function LogoutButton() {
-  const [state, setState] = useState<"idle" | "sending" | "failed">("idle");
+  const [state, setState] = useState<"idle" | "sending">("idle");
 
   async function signOut() {
     setState("sending");
@@ -16,23 +18,20 @@ export function LogoutButton() {
       window.location.assign("/ops/dang-nhap");
       return;
     }
-    setState("failed");
+    // Said as a pop-up that closes by itself; the button is ready for another try.
+    setState("idle");
+    toast(vi.ops.logoutFailed, "error");
   }
 
   return (
-    <div className="flex items-center gap-2">
-      {/* Always mounted: a live region that appears already filled is often not read. */}
-      <p aria-live="polite" className="text-sm text-danger">
-        {state === "failed" ? vi.ops.logoutFailed : null}
-      </p>
-      <Button
-        variant="secondary"
-        loading={state === "sending"}
-        loadingLabel={vi.ops.loggingOut}
-        onClick={() => void signOut()}
-      >
-        {vi.ops.logout}
-      </Button>
-    </div>
+    <Button
+      variant="quiet"
+      loading={state === "sending"}
+      loadingLabel={vi.ops.loggingOut}
+      onClick={() => void signOut()}
+    >
+      <LogoutIcon />
+      {vi.ops.logout}
+    </Button>
   );
 }

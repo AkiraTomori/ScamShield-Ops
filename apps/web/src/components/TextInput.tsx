@@ -20,7 +20,7 @@ export function TextInput({ id, label, error, type = "text", ...rest }: TextInpu
         {...fieldAria({ errorId, hasError: Boolean(error) })}
         id={id}
         type={type}
-        className="min-h-11 w-full rounded-control border border-border-strong bg-bg px-3 font-mono text-md aria-invalid:border-danger"
+        className="min-h-11 w-full rounded-control border border-border-strong bg-bg shadow-xs transition-colors duration-150 hover:border-text-muted read-only:bg-surface-subtle px-3 font-mono text-md aria-invalid:border-danger aria-invalid:bg-verdict-high-risk-bg"
       />
       {error ? (
         <p id={errorId} className="text-sm text-danger">

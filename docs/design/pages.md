@@ -222,9 +222,9 @@ Form mở ngay dưới kết quả, không chuyển trang.
 │ FraudOps     Hồ sơ   Chỉ dấu đã xác minh                       judge1  [Đăng xuất]   │
 ├──────────────────────────────────────────────────────────────────────────────────────┤
 │ Hồ sơ                                                                                │
-│ Trạng thái [Chờ xem xét ▾]  Đánh giá engine [Tất cả ▾]   Tìm mã hồ sơ [SC-____ ]     │
+│ Trạng thái [Chờ xem xét ▾]  Mức rủi ro [Tất cả ▾]        Tìm mã hồ sơ [SC-____ ]     │
 │                                                                                      │
-│ Mã hồ sơ   Thời điểm        Đánh giá engine   Loại rủi ro          Trạng thái   Liên quan│
+│ Mã hồ sơ   Thời điểm        Mức rủi ro        Loại rủi ro          Trạng thái   Liên quan│
 │ ──────────────────────────────────────────────────────────────────────────────────── │
 │ SC-0042    22/11 14:02      ▲ Nguy cơ cao     Mạo danh, OTP        Chờ xem xét   3   │
 │ SC-0041    22/11 13:47      ! Đáng ngờ        Chuyển tiền          Chờ xem xét   —   │
@@ -260,17 +260,17 @@ Form mở ngay dưới kết quả, không chuyển trang.
 │ │ └──────────────────────────────────────┘ │ │                                     │ │
 │ │ Ghi chú người báo cáo: "Nhận lúc 9h"     │ │ Đề xuất bước tiếp theo              │ │
 │ │                                          │ │ • Đối chiếu tên miền với các hồ sơ  │ │
-│ │ Đánh giá của engine: ▲ Nguy cơ cao       │ │   liên quan.                        │ │
+│ │ Mức rủi ro (quy tắc): ▲ Nguy cơ cao      │ │   liên quan.                        │ │
 │ │ Loại rủi ro: Mạo danh, Lừa lấy OTP       │ │ • Xem xét xác nhận lừa đảo nếu bằng │ │
-│ │ Quy tắc kích hoạt: tên miền sai thương   │ │   chứng nhất quán.                  │ │
-│ │ hiệu + đòi OTP                           │ │   (chỉ là văn bản, không có nút)    │ │
+│ │ Căn cứ: tên miền sai thương hiệu         │ │   chứng nhất quán.                  │ │
+│ │ + đòi OTP                                │ │   (chỉ là văn bản, không có nút)    │ │
 │ │                                          │ │                                     │ │
-│ │ Chỉ dấu và phép kiểm                     │ │ Dấu hiệu do AI nhận định            │ │
+│ │ Thông tin và kết quả kiểm tra            │ │ Dấu hiệu do AI nhận định            │ │
 │ │ vi-xac-minh.example                      │ │ • Đòi mã OTP                        │ │
 │ │  ▲ Tên miền chính thức: Cảnh báo         │ │ • Tạo áp lực thời gian              │ │
 │ │  ? Tuổi tên miền: Không tra được         │ │                                     │ │
 │ │                                          │ └─────────────────────────────────────┘ │
-│ │ Dấu hiệu do kiểm tra                     │                                         │
+│ │ Dấu hiệu do hệ thống kiểm tra            │                                         │
 │ │ • Tên miền không thuộc Ví XYZ            │ ┌─ HỒ SƠ LIÊN QUAN (SO-07) ───────────┐ │
 │ └──────────────────────────────────────────┘ │ 3 hồ sơ khác có cùng chỉ dấu        │ │
 │                                              │ SC-0012  vi-xac-minh.example  Đã đóng│ │
@@ -287,6 +287,7 @@ Form mở ngay dưới kết quả, không chuyển trang.
 └──────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
+- **Bố cục 03/12/2026:** bản vẽ trên là bản thiết kế đầu. Bản cài đặt xếp Bằng chứng ở cột trái; Nhận định của AI rồi Kết luận ở cột phải, hai cột cùng chiều cao; Hồ sơ liên quan nằm dưới cả hai cột, dạng tham khảo ([fraudops §12](./fraudops.md#12-ghi-chú-giao-diện-03122026)).
 - Khối **Nhận định của AI** có nền tím nhạt và badge riêng, để luôn tách khỏi **Bằng chứng** (SO-05-AC03).
 - Không có nút khoá tài khoản, chặn giao dịch hay liên hệ bên thứ ba ở bất kỳ đâu (P1).
 
@@ -310,7 +311,7 @@ Khối **Kết luận** được thay bằng thẻ chỉ đọc:
 │ FraudOps     Hồ sơ   Chỉ dấu đã xác minh                       judge1  [Đăng xuất]   │
 ├──────────────────────────────────────────────────────────────────────────────────────┤
 │ Chỉ dấu đã xác minh                                                                  │
-│ Các chỉ dấu này làm lượt phân tích sau có cảnh báo "đã được đội vận hành xác minh".  │
+│ Chỉ dấu: tên miền, SĐT, số tài khoản đã xác nhận là lừa đảo; tin sau chứa chúng có cảnh báo.   │
 │                                                                                      │
 │ Chỉ dấu                 Loại            Từ hồ sơ   Thời điểm        Người xác nhận   │
 │ ──────────────────────────────────────────────────────────────────────────────────── │

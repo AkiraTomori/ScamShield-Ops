@@ -11,7 +11,7 @@ export function CaseRow({ href, children }: { href: string; children: ReactNode 
   const router = useRouter();
   return (
     <tr
-      className="cursor-pointer border-b border-border align-top hover:bg-surface-subtle"
+      className="cursor-pointer align-top transition-colors duration-150 hover:bg-primary-subtle"
       onClick={(event) => {
         // The link handles itself, including "open in new tab"; selecting text is not a click.
         if (event.metaKey || event.ctrlKey || event.shiftKey) return;

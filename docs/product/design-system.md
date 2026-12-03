@@ -13,6 +13,16 @@
 
 Dùng **Tailwind CSS** (owner chốt 20/11/2026). Token khai báo **một lần** dưới dạng CSS custom properties trong file CSS global và nối vào theme Tailwind, để class Tailwind và CSS thường dùng cùng giá trị; không khai báo bảng màu thứ hai trong file cấu hình. Cách nối cụ thể theo phiên bản Tailwind ghim lúc scaffold. Chỉ có giao diện sáng trong v1.
 
+**Bổ sung làm đẹp giao diện (03/12/2026, nhánh `feat/ui-polish`, *đề xuất, chờ owner xác nhận*).** Chỉ thêm token, không đổi giá trị token có sẵn; không thêm thư viện. Tương phản tính theo công thức WCAG 2.x ngày 03/12:
+
+| Token | Giá trị | Dùng cho | Tương phản |
+|---|---|---|---|
+| `--color-page` | `#F8F9FC` | Nền trang (thay trắng); thẻ trắng nổi trên nền này | `text` 16,86; `text-muted` 7,30 |
+| `--color-primary-hover` | `#282B9E` | Nút chính khi rê chuột | chữ trắng 10,88 |
+| `--color-primary-subtle` | `#EEF0FF` | Nền mục điều hướng đang xem, hàng bảng khi rê chuột, ô chọn đã tick, vùng đầu trang | `primary` 7,14; `text` 15,67; `text-muted` 6,79 |
+
+Hiệu ứng khai báo ở `@theme`: `animate-fade-up` (kết quả, thẻ, hộp thoại), `animate-fade-in` (lỗi), `animate-shimmer` (skeleton), cộng chuyển màu 150 ms ở nút, ô nhập, hàng bảng. Khối `prefers-reduced-motion` ở `globals.css` rút mọi animation và transition về gần 0 ms, nên component không cần tự xử lý từng chỗ. Bóng dùng `shadow-xs/sm/md/lg/xl` mặc định của Tailwind (không phải màu). Thẻ dùng chung ở `components/card-style.ts`. Thang cỡ chữ chỉ có `xs…xl`: không có `text-2xl` trở lên.
+
 **Cách nối (T-040, Tailwind v4):** token khai báo trong `@theme` ở `apps/web/src/styles/globals.css`; không có file cấu hình Tailwind. Bảng màu và thang cỡ chữ mặc định của Tailwind bị xoá (`--color-*: initial`, `--text-*: initial`), nên không có class xanh lá hay cỡ chữ ngoài bảng. Tên màu verdict: `--color-verdict-<high-risk|suspicious|no-signal|inconclusive>` và `…-bg`; badge nguồn: `--color-source-<check|ai>` và `…-bg`.
 
 **Màu.** Tỉ lệ tương phản tính theo công thức WCAG 2.x ngày 20/11/2026; chữ thường cần ≥ 4,5:1, viền thành phần UI cần ≥ 3:1.
@@ -81,7 +91,7 @@ Câu ghi "nguyên văn spec" phải dùng đúng từng chữ. Toàn hệ thốn
 | Lý do chưa kết luận | `timeout`: "Hệ thống phân tích quá lâu. Hãy thử lại sau ít phút." · `llm_invalid_output`, `llm_unavailable`: "Bước phân tích bằng AI đang gặp sự cố. Hãy thử lại sau ít phút." · `insufficient_evidence`: "Nội dung chưa đủ để đánh giá. Hãy thận trọng và xác minh qua kênh chính thức." | contracts §1, SO-03-AC03, AC06 |
 | Thiếu tóm tắt AI | "Chưa có tóm tắt AI cho hồ sơ này. Hãy kết luận dựa trên bằng chứng." | contracts A-02 |
 | Bằng chứng cứng khi AI lỗi | Dưới verdict *Nguy cơ cao*: "Bước phân tích bằng AI chưa chạy được; kết quả dựa trên kiểm tra của hệ thống." | design/analysis-pipeline P-01 |
-| Quy tắc kích hoạt (FraudOps) | R0 "AI không chạy được" · R1 "Bằng chứng đã xác minh hoặc danh sách đen" · R2 "Câu lệnh nhắm vào AI kèm dấu hiệu khác" · R3 "Tên miền đánh lừa + đòi thông tin hoặc tiền" · R4 "Đòi thông tin bảo mật kèm đe doạ/gấp/đường dẫn" · R5 "Từ hai dấu hiệu mạnh" · R6 "Một dấu hiệu mạnh" · R7 "Nhiều dấu hiệu vừa/yếu" · R8 "Thiếu bằng chứng" · R9 "Không có dấu hiệu" | design/analysis-pipeline §7 |
+| Căn cứ của mức rủi ro (FraudOps; trước 03/12 ghi "Quy tắc kích hoạt") | R0 "Bước AI không chạy được" · R1 "Trùng thông tin đã xác minh hoặc có trong danh sách đen" · R2 "Tin cố ra lệnh cho AI, kèm dấu hiệu khác" · R3 "Tên miền giả mạo, kèm đòi thông tin hoặc tiền" · R4 "Đòi thông tin bảo mật, kèm đe doạ, thúc giục hoặc đường dẫn" · R5 "Có từ hai dấu hiệu mạnh" · R6 "Có một dấu hiệu mạnh" · R7 "Có nhiều dấu hiệu nhẹ" · R8 "Chưa đủ thông tin để đánh giá" · R9 "Không thấy dấu hiệu nào" | design/analysis-pipeline §7 |
 | Signal `claims_organization` | "Tin xưng danh một tổ chức" | P-07 |
 
 Ghi chú về trạng thái phép kiểm: nhãn "Không phát hiện vấn đề" chỉ dùng cho **một phép kiểm**, không bao giờ dùng làm verdict. Giao diện không có chữ "an toàn" ở bất kỳ đâu.
@@ -153,7 +163,7 @@ Trường `detail` của phép kiểm là mã ngắn; UI dịch sang câu tiến
 
 ## 4. Component
 
-Tự viết bằng React + Tailwind, không dùng bộ component ngoài (thêm bộ nào cũng phải hỏi owner). Biểu tượng là SVG inline tự vẽ (vài hình đơn giản), không thêm thư viện icon.
+Tự viết bằng React + Tailwind, không dùng bộ component ngoài (thêm bộ nào cũng phải hỏi owner). Biểu tượng là SVG inline tự vẽ (vài hình đơn giản), không thêm thư viện icon. Logo `LogoMark` (khiên có dấu tích, vẽ tại chỗ) cũng tự vẽ, không mượn nhận diện của ai. 03/12: `Button` thêm biến thể `chip` (viên thuốc, cho tin mẫu), biến thể `quiet` (nút trong thanh header, cùng cỡ và màu với mục điều hướng; dùng cho Đăng xuất, kèm biểu tượng `LogoutIcon`), biến thể `quietDanger` (nút xoá trong dòng bảng: chữ xám kèm biểu tượng `TrashIcon`, rê chuột mới ngả đỏ; dùng cho Gỡ ở danh sách chỉ dấu) và vòng quay khi loading; `Disclaimer`, `ErrorState` có biểu tượng; `SignalList` có vạch trái theo nguồn (xanh ngọc = *Kiểm tra*, tím = *AI nhận định*); badge dạng viên thuốc; ô chọn (`select`) của bộ lọc FraudOps vẽ mũi tên riêng (`appearance-none`), vì mũi tên của trình duyệt dính sát mép và không đệm được.
 
 | Component | Mô tả | Ghi chú a11y |
 |---|---|---|

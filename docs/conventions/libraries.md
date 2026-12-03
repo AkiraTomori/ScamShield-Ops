@@ -14,6 +14,7 @@ Thêm thư viện ngoài danh sách này phải hỏi owner ([plan §5](../runbo
 | `tailwindcss` v4 + `@tailwindcss/postcss` (cấu hình trong CSS bằng `@theme`, theo hướng dẫn kèm Next.js) | Styling | O-05, 20/11/2026 ([ui-pages §8](../product/ui-pages.md#8-quyết-định-mở-cho-giao-diện)) |
 | `@playwright/test` | Test end-to-end luồng demo | C-01, 20/11/2026 ([frontend §9](./frontend.md#9-quyết-định)) |
 | `tldts` (dựa trên Public Suffix List) | Tính tên miền đăng ký | P-02, 20/11/2026 ([analysis-pipeline §12](../design/analysis-pipeline.md#12-quyết-định)) |
+| `sonner` (chạy ở chế độ `unstyled`, màu lấy từ token) | Thông báo pop-up tự đóng (Toaster) | Owner chọn dùng thư viện có sẵn, 03/12/2026 ([fraudops §12](../design/fraudops.md#12-ghi-chú-giao-diện-03122026)) |
 | `tsx` (devDependency) | Chạy script TypeScript trong `eval/` | S2-01, 21/11/2026 ([model-spike §9](../design/model-spike.md#9-quyết-định)) |
 
 Nguồn: [system-design §9](../architecture/system-design.md#9-quyết-định-cần-owner-chốt).

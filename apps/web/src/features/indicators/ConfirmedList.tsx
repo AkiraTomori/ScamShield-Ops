@@ -11,6 +11,10 @@ import {
   type ConfirmedIndicatorPage,
 } from "@scamshield/shared/ops";
 import { Button } from "../../components/Button";
+import { CARD } from "../../components/card-style";
+import { ChevronRightIcon, ShieldCheckIcon, TrashIcon } from "../../components/Icon";
+import { CASE_LINK, PAGE_LINK, PAGE_LINK_OFF } from "../../components/ops-style";
+import { toast } from "../../components/Toaster";
 import { vi } from "../../copy/vi";
 import { caseHref } from "../cases/list-url";
 import { formatShortTime } from "../lookup/format-time";
@@ -20,25 +24,24 @@ import { indicatorsHref } from "./url";
 
 /** Long enough to read why the page is about to change. */
 const SIGN_IN_AFTER_MS = 2_000;
-const CELL = "px-3 py-2";
-const LINK = "inline-flex min-h-11 items-center text-primary underline";
+const CELL = "px-4 py-3";
 
 function Pagination({ page, totalPages }: { page: number; totalPages: number }) {
   const t = vi.ops.list;
   const link = (target: number, label: string) =>
     target >= 1 && target <= totalPages ? (
-      <Link href={indicatorsHref(target)} className={LINK}>
+      <Link href={indicatorsHref(target)} className={PAGE_LINK}>
         {label}
       </Link>
     ) : (
-      <span aria-disabled="true" className="inline-flex min-h-11 items-center text-text-muted">
+      <span aria-disabled="true" className={PAGE_LINK_OFF}>
         {label}
       </span>
     );
   return (
-    <nav aria-label={t.pagesLabel} className="flex items-center justify-end gap-4">
+    <nav aria-label={t.pagesLabel} className="flex items-center justify-end gap-3">
       {link(page - 1, t.previous)}
-      <span>{t.pageOf(page, totalPages)}</span>
+      <span className="text-sm text-text-muted">{t.pageOf(page, totalPages)}</span>
       {link(page + 1, t.next)}
     </nav>
   );
@@ -57,14 +60,21 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
   const [error, setError] = useState<string>();
   const [sending, setSending] = useState(false);
   /** A new object each time, so the same words twice still move focus. */
-  const [notice, setNotice] = useState<{ text: string; signedOut?: boolean } | null>(null);
+  const [notice, setNotice] = useState<{
+    text: string;
+    tone: "info" | "error";
+    signedOut?: boolean;
+  } | null>(null);
   const inFlight = useRef(false);
   const openId = useRef<string | null>(null);
-  const noticeRef = useRef<HTMLDivElement>(null);
+  // Where focus lands when the notice appears; the words themselves come as a pop-up.
+  const landingRef = useRef<HTMLDivElement>(null);
 
   // The button that opened the dialog goes with its row, so focus moves to what happened.
   useEffect(() => {
-    if (notice) noticeRef.current?.focus();
+    if (!notice) return;
+    toast(notice.text, notice.tone);
+    landingRef.current?.focus();
   }, [notice]);
 
   useEffect(() => {
@@ -113,11 +123,11 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
     } else if (outcome.kind === "failed" || outcome.kind === "aborted") {
       // Kept open with what was typed; said outside the dialog if the browser closed it.
       if (stillOpen) setError(t.failed);
-      else setNotice({ text: t.failed });
+      else setNotice({ text: t.failed, tone: "error" });
     } else {
       if (stillOpen) close();
       if (outcome.kind === "signed_out") {
-        setNotice({ text: vi.ops.decision.expired, signedOut: true });
+        setNotice({ text: vi.ops.decision.expired, tone: "error", signedOut: true });
         return;
       }
       setNotice({
@@ -127,30 +137,37 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
             : outcome.kind === "already"
               ? ALREADY_REMOVED_MESSAGE_VI
               : t.notFound,
+        tone: outcome.kind === "removed" ? "info" : "error",
       });
       router.refresh();
     }
   }
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Always mounted: a live region that appears already filled is often not read. */}
-      <div ref={noticeRef} tabIndex={-1} aria-live="polite">
-        {notice ? <p className="font-semibold wrap-anywhere">{notice.text}</p> : null}
-      </div>
-
+    <div ref={landingRef} tabIndex={-1} className="flex flex-col gap-4 focus:outline-none">
       {page.items.length === 0 ? (
-        <p>{t.empty}</p>
+        <div
+          className={`${CARD} flex flex-col items-center gap-2 px-4 py-12 text-center text-text-muted`}
+        >
+          <span className="text-border-strong [&_svg]:size-10">
+            <ShieldCheckIcon />
+          </span>
+          <p>{t.empty}</p>
+        </div>
       ) : (
         <>
           {/* The table scrolls, not the page, on a narrow window. */}
-          <div className="overflow-x-auto">
+          <div className={`${CARD} overflow-x-auto`}>
             <table className="w-full min-w-2xl text-left text-sm">
-              <thead>
-                <tr className="border-b border-border-strong">
+              <thead className="bg-surface-subtle text-text-muted">
+                <tr className="border-b border-border">
                   {[t.columnIndicator, t.columnType, t.columnCase, t.columnTime, t.columnBy].map(
                     (heading) => (
-                      <th key={heading} scope="col" className={CELL}>
+                      <th
+                        key={heading}
+                        scope="col"
+                        className={`${CELL} font-semibold whitespace-nowrap`}
+                      >
                         {heading}
                       </th>
                     ),
@@ -162,9 +179,12 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-border">
                 {page.items.map((item) => (
-                  <tr key={item.id} className="border-b border-border">
+                  <tr
+                    key={item.id}
+                    className="transition-colors duration-150 hover:bg-primary-subtle"
+                  >
                     {/* P5: from a message. Text, never a link. */}
                     <th scope="row" className={`${CELL} font-mono font-normal wrap-anywhere`}>
                       {item.normalized}
@@ -175,9 +195,10 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
                       <Link
                         href={caseHref(item.sourceCaseCode)}
                         prefetch={false}
-                        className={`${LINK} font-mono`}
+                        className={CASE_LINK}
                       >
                         {item.sourceCaseCode}
+                        <ChevronRightIcon />
                       </Link>
                     </td>
                     <td className={`${CELL} whitespace-nowrap`}>
@@ -186,10 +207,11 @@ export function ConfirmedList({ page }: { page: ConfirmedIndicatorPage }) {
                     <td className={CELL}>{item.confirmedBy}</td>
                     <td className={`${CELL} text-right`}>
                       <Button
-                        variant="secondary"
+                        variant="quietDanger"
                         aria-label={t.removeLabel(item.normalized)}
                         onClick={() => open(item)}
                       >
+                        <TrashIcon />
                         {t.remove}
                       </Button>
                     </td>

@@ -3,10 +3,13 @@ import type { SelectHTMLAttributes } from "react";
 import { Verdict } from "@scamshield/shared/enums";
 import { CaseStatusFilter, type CaseListQuery } from "@scamshield/shared/ops";
 import { Button } from "../../components/Button";
+import { CARD } from "../../components/card-style";
+import { ChevronDownIcon } from "../../components/Icon";
 import { vi } from "../../copy/vi";
 import { LIST_PATH, PARAM } from "./list-url";
 
-const FIELD = "min-h-11 rounded-control border border-border-strong bg-bg px-3";
+const FIELD =
+  "min-h-11 w-full rounded-control border border-border-strong bg-bg px-3 shadow-xs transition-colors duration-150 hover:border-text-muted";
 
 function Field({
   id,
@@ -15,13 +18,23 @@ function Field({
   ...rest
 }: SelectHTMLAttributes<HTMLSelectElement> & { id: string; label: string }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex min-w-44 flex-col gap-1">
       <label htmlFor={id} className="font-semibold">
         {label}
       </label>
-      <select {...rest} id={id} className={FIELD}>
-        {children}
-      </select>
+      {/* The browser's own arrow sits hard against the edge and cannot be padded, so it is drawn
+          here: the select loses its look (`appearance-none`) and keeps its behaviour. */}
+      <div className="relative">
+        <select {...rest} id={id} className={`${FIELD} cursor-pointer appearance-none pr-10`}>
+          {children}
+        </select>
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-text-muted"
+        >
+          <ChevronDownIcon />
+        </span>
+      </div>
     </div>
   );
 }
@@ -30,7 +43,11 @@ function Field({
 export function CaseFilters({ query }: { query: CaseListQuery }) {
   const t = vi.ops.list;
   return (
-    <Form action={LIST_PATH} aria-label={t.filtersLabel} className="flex flex-col gap-1">
+    <Form
+      action={LIST_PATH}
+      aria-label={t.filtersLabel}
+      className={`${CARD} flex flex-col gap-2 p-4`}
+    >
       <div className="flex flex-wrap items-end gap-3">
         <Field
           id="filter-status"
@@ -57,7 +74,7 @@ export function CaseFilters({ query }: { query: CaseListQuery }) {
             </option>
           ))}
         </Field>
-        <div className="flex flex-col gap-1">
+        <div className="flex min-w-44 flex-col gap-1">
           <label htmlFor="filter-code" className="font-semibold">
             {t.codeLabel}
           </label>

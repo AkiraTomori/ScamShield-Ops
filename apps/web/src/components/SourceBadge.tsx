@@ -11,7 +11,7 @@ export function SourceBadge({ source }: { source: SignalSource }) {
   const { Icon, className } = SOURCES[source];
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-control px-2 py-0.5 text-xs font-semibold ${className}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-current/20 ${className}`}
     >
       <Icon />
       {vi.signalSource[source]}

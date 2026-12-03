@@ -112,7 +112,7 @@ Theo ui-pages §7 và pages.md §7. Phần bổ sung:
   - 409 → "Chỉ dấu này đã được gỡ trước đó.", rồi `router.refresh()`.
   - 401 → về trang đăng nhập.
   - Lỗi mạng → giữ hộp thoại và lý do đang gõ.
-- Trống: "Chưa có chỉ dấu nào được xác minh."
+- Trống: "Chưa có chỉ dấu nào được xác minh. Chỉ dấu xuất hiện ở đây khi một hồ sơ được kết luận “Xác nhận lừa đảo”." (03/12 thêm câu giải thích; trước đó chỉ có câu đầu).
 - Mục "Chỉ dấu đã xác minh" trên thanh điều hướng FraudOps chỉ có khi S8 được làm. Cắt S8 thì bỏ cả trang và mục này.
 
 ## 7. Demo và dữ liệu
